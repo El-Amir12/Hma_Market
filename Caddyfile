@@ -1,15 +1,16 @@
 {
-    # Configuration globale pour FrankenPHP
     frankenphp
+    servers {
+        trusted_proxies static 0.0.0.0/0
+    }
 }
 
 :{$PORT:80} {
-    # Racine du site pointant vers le dossier public de Symfony
     root * /app/public
-
-    # Activation de la compression pour les performances
     encode zstd br gzip
-
-    # Exécution des scripts PHP via FrankenPHP
+    
+    # Essayer d'abord les fichiers statiques, si non trouvé, passer à index.php
+    try_files {path} {path}/ /index.php?{query}
+    
     php_server
 }
