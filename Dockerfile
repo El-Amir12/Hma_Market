@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:1-php8.3
+FROM dunglas/frankenphp:1-php8.2
 
 RUN install-php-extensions \
     pdo_pgsql pdo_mysql intl opcache zip apcu gd mbstring @composer
@@ -12,11 +12,12 @@ COPY . .
 
 RUN composer dump-autoload --no-dev --optimize
 
-# Créer les répertoires et donner la propriété à www-data
+# Permissions AVANT le warmup
 RUN mkdir -p var/cache var/log \
-    && chown -R www-data:www-data var
+    && chown -R www-data:www-data var \
+    && chmod -R 775 var
 
-# ✅ Exécuter le warmup en tant que www-data (le même utilisateur que FrankenPHP à l'exécution)
+# Warmup sans connexion DB (server_version figé dans doctrine.yaml)
 RUN su -s /bin/sh www-data -c "APP_ENV=prod APP_DEBUG=0 php bin/console cache:warmup --env=prod --no-debug"
 
 EXPOSE 80
