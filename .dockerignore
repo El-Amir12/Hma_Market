@@ -1,13 +1,24 @@
+# Git
 .git
 .gitignore
-.env
+
+# Environnements locaux (ne JAMAIS inclure dans l'image)
 .env.local
 .env.*.local
+
+# ⚠️ .env est inclus volontairement (valeurs par défaut non sensibles, lues par Symfony)
+# NE PAS l'ajouter ici
+
+# Dépendances et artefacts de build
 var/
 vendor/
 node_modules/
+
+# Tests et documentation (inutiles en production)
 tests/
 phpunit.xml.dist
 README.md
+
+# Fichiers Docker locaux (non nécessaires dans l'image)
 docker-compose.yml
 Dockerfile

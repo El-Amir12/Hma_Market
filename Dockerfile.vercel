@@ -30,9 +30,10 @@ RUN composer dump-autoload --optimize --classmap-authoritative --no-dev
 # Créer les dossiers var et s'assurer qu'ils sont accessibles en écriture
 RUN mkdir -p var/cache var/log && chmod -R 775 var
 
-# ✅ Étape clé : nettoyer et préchauffer le cache de production pendant la phase de build
-# Utiliser APP_ENV=prod pour garantir la génération du cache de production
-RUN APP_ENV=prod php bin/console cache:clear --no-debug && \
-    APP_ENV=prod php bin/console cache:warmup --no-debug
+# ✅ Forcer l'environnement prod via la ligne de commande (priorité sur .env)
+# --env=prod contourne toute valeur APP_ENV définie dans .env
+# --no-warmup sépare le clear du warmup pour isoler les erreurs
+RUN APP_ENV=prod APP_DEBUG=0 php -d variables_order=EGPCS bin/console cache:clear --env=prod --no-debug --no-warmup
+RUN APP_ENV=prod APP_DEBUG=0 php -d variables_order=EGPCS bin/console cache:warmup --env=prod --no-debug
 
 EXPOSE 80
