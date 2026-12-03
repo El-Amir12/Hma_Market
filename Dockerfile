@@ -1,7 +1,13 @@
 FROM dunglas/frankenphp:1-php8.4-bookworm AS base
 
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && install-php-extensions intl zip
+    && install-php-extensions \
+        intl \
+        zip \
+        gd \
+        pdo_mysql \
+        opcache \
+        apcu
 
 WORKDIR /app
 
@@ -22,7 +28,8 @@ RUN composer install \
 
 COPY . .
 RUN composer dump-autoload --no-dev --classmap-authoritative \
-    && php bin/console cache:clear
+    && php bin/console cache:clear --no-debug \
+    && php bin/console cache:warmup --no-debug
 
 FROM base AS runtime
 
