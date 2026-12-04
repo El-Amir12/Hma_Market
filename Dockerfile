@@ -1,23 +1,55 @@
-FROM dunglas/frankenphp:1-php8.2
+FROM dunglas/frankenphp:1-php8.4-bookworm AS base
 
-RUN install-php-extensions \
-    pdo_pgsql pdo_mysql intl opcache zip apcu gd mbstring @composer
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && install-php-extensions \
+        intl \
+        zip \
+        gd \
+        pdo_mysql \
+        opcache \
+        apcu
 
 WORKDIR /app
 
+FROM base AS dependencies
+
+# Variables d'env nécessaires au build :
+# - DATABASE_URL factice : évite que %env(resolve:DATABASE_URL)% échoue
+# - APP_SECRET factice : évite l'erreur "Environment variable not found"
+# Le serveur MySQL n'existe pas pendant le build, mais server_version
+# est figé dans doctrine.yaml donc aucune connexion TCP n'est tentée.
+ENV APP_ENV=prod \
+    APP_DEBUG=0 \
+    APP_SECRET=build-time-placeholder \
+    DATABASE_URL="mysql://user:pass@127.0.0.1:3306/db?serverVersion=8.0&charset=utf8mb4"
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY composer.json composer.lock symfony.lock ./
-RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-progress --no-interaction
+RUN composer install \
+    --no-dev \
+    --no-interaction \
+    --no-progress \
+    --no-scripts \
+    --optimize-autoloader \
+    --prefer-dist
 
 COPY . .
+RUN composer dump-autoload --no-dev --classmap-authoritative \
+    && php bin/console cache:clear --no-debug \
+    && php bin/console cache:warmup --no-debug
 
-RUN composer dump-autoload --no-dev --optimize
+FROM base AS runtime
 
-# Permissions AVANT le warmup
-RUN mkdir -p var/cache var/log \
-    && chown -R www-data:www-data var \
-    && chmod -R 775 var
+COPY --from=dependencies --chown=www-data:www-data /app /app
+COPY --chown=www-data:www-data Caddyfile /etc/frankenphp/Caddyfile
 
-# Warmup sans connexion DB (server_version figé dans doctrine.yaml)
-RUN su -s /bin/sh www-data -c "APP_ENV=prod APP_DEBUG=0 php bin/console cache:warmup --env=prod --no-debug"
+RUN setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp \
+    && chown -R www-data:www-data /config/caddy /data/caddy /app/var
 
-EXPOSE 80
+ENV PORT=80 \
+    APP_ENV=prod \
+    APP_DEBUG=0
+
+USER www-data
+
+CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
