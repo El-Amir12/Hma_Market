@@ -74,32 +74,28 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
 <link href=\"https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css\" rel=\"stylesheet\" />
 <link href=\"https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css\" rel=\"stylesheet\" />
 <style>
-/* ========================================
+/* ============================================
    CARTES CATÉGORIES
-======================================== */
+   ============================================ */
 .category-card {
     transition: transform 0.2s, box-shadow 0.2s;
-    border-radius: 15px;
+    border-radius: 12px;
     overflow: hidden;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #eef0f3;
 }
 .category-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+    border-color: #dee2e6;
 }
 .category-card.border-warning {
     border: 2px solid #ffc107 !important;
 }
 .category-image-container {
     position: relative;
-    height: 130px;
+    height: 160px;
     overflow: hidden;
     background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-}
-@media (min-width: 768px) {
-    .category-image-container {
-        height: 180px;
-    }
 }
 .category-image {
     width: 100%;
@@ -122,6 +118,10 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+/* ============================================
+   STATISTIQUES
+   ============================================ */
 .stat-item {
     transition: transform 0.2s;
 }
@@ -130,56 +130,46 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
+/* ============================================
+   BADGES
+   ============================================ */
 .category-badges {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
 }
 .category-badges .badge {
     font-size: 9px;
     padding: 3px 6px;
 }
 
-/* ========================================
+/* ============================================
    SELECT2
-======================================== */
+   ============================================ */
 .select2-container--bootstrap-5 .select2-selection {
-    height: 38px !important;
-    padding: 0 !important;
-}
-.select2-container--bootstrap-5 .select2-selection--single {
     height: 38px !important;
     border-radius: 8px !important;
     background-color: #fff !important;
     border-color: #dee2e6 !important;
+}
+.select2-container--bootstrap-5 .select2-selection--single {
+    height: 38px !important;
     display: flex !important;
     align-items: center !important;
 }
 .select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered {
-    line-height: normal !important;
-    padding: 8px 12px !important;
+    line-height: 36px !important;
+    padding-left: 12px !important;
     color: #212529 !important;
-    display: block !important;
 }
 .select2-container--bootstrap-5 .select2-selection--single .select2-selection__arrow {
     height: 36px !important;
-    position: absolute !important;
-    top: 1px !important;
-    right: 5px !important;
 }
 .select2-container--bootstrap-5 .select2-dropdown {
     border-color: #e9ecef !important;
     border-radius: 8px !important;
     box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
-}
-.select2-container--bootstrap-5 .select2-search--dropdown .select2-search__field {
-    padding: 8px 12px !important;
-    border-radius: 6px !important;
-    border-color: #e9ecef !important;
-}
-.select2-container--bootstrap-5 .select2-results__option {
-    padding: 8px 12px !important;
 }
 .select2-container--bootstrap-5 .select2-results__option--selected {
     background-color: #0463f1 !important;
@@ -189,37 +179,52 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
     background-color: #e9ecef !important;
     color: #0463f1 !important;
 }
-.form-select.bg-light.border-0 {
-    height: 38px;
-    padding: 8px 12px;
+
+/* ============================================
+   BOUTONS ACTIONS
+   ============================================ */
+.action-buttons-row {
+    display: flex;
+    gap: 0.25rem;
+    margin-top: auto;
+    flex-wrap: wrap;
+}
+.action-buttons-row .btn {
+    flex: 1 1 calc(50% - 0.125rem);
+    font-size: 0.7rem;
+    padding: 0.25rem 0.4rem;
 }
 
-/* ========================================
+/* ============================================
+   ✅ BOUTON SUPPRIMER DANS LE MENU BURGER
+   ============================================ */
+.dropdown-menu .delete-category-btn {
+    color: #dc3545 !important;
+    font-weight: 600;
+    padding: 0.6rem 1rem;
+    border-radius: 0.25rem;
+    margin: 0.125rem 0.5rem 0.25rem;
+    background-color: #fff5f5;
+}
+.dropdown-menu .delete-category-btn:hover {
+    background-color: #dc3545 !important;
+    color: white !important;
+}
+.dropdown-menu .delete-category-btn i {
+    color: #dc3545;
+}
+.dropdown-menu .delete-category-btn:hover i {
+    color: white;
+}
+
+/* ============================================
    RESPONSIVE
-======================================== */
+   ============================================ */
 @media (max-width: 992px) {
     .container-fluid {
         padding-left: 0.75rem !important;
         padding-right: 0.75rem !important;
     }
-    
-    .d-flex.justify-content-between.align-items-center {
-        flex-direction: column;
-        align-items: flex-start !important;
-        gap: 0.75rem !important;
-        width: 100%;
-    }
-    
-    .d-flex.justify-content-between.align-items-center .d-flex.align-items-center.gap-3 {
-        flex-wrap: wrap;
-        width: 100%;
-    }
-    
-    .d-flex.justify-content-between.align-items-center .d-flex.align-items-center.gap-3 .card {
-        flex: 1 1 auto;
-        min-width: 150px;
-    }
-    
     .stat-item .h3 {
         font-size: 1.5rem !important;
     }
@@ -231,48 +236,38 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
         padding-right: 0.5rem !important;
     }
     
-    .d-flex.justify-content-between.align-items-center {
-        flex-direction: column;
+    /* En-tête */
+    .page-header {
+        flex-direction: column !important;
         align-items: flex-start !important;
-        gap: 0.5rem !important;
+        gap: 0.75rem !important;
         width: 100%;
     }
-    
-    .d-flex.justify-content-between.align-items-center > div:first-child {
+    .page-header .header-actions {
         width: 100%;
-    }
-    
-    .d-flex.justify-content-between.align-items-center .d-flex.align-items-center.gap-3 {
         flex-direction: column;
+        gap: 0.5rem;
+    }
+    .page-header .header-actions .btn,
+    .page-header .header-actions .card {
         width: 100%;
     }
-    
-    .d-flex.justify-content-between.align-items-center .d-flex.align-items-center.gap-3 .card {
-        width: 100%;
-        min-width: unset;
-    }
-    
-    .d-flex.justify-content-between.align-items-center .d-flex.align-items-center.gap-3 .btn {
-        width: 100%;
-    }
-    
-    h1.h3 {
+    h1.h4, h1.h3 {
         font-size: 1.1rem !important;
     }
-    
     .breadcrumb {
         font-size: 0.7rem;
     }
     
-    /* Statistiques : 2 par ligne sur mobile */
-    .row.g-2 .col-6 {
+    /* Statistiques : 2 par ligne */
+    .row.g-2.mb-2 > .col-6,
+    .row.g-2 > .col-6 {
         flex: 0 0 50%;
         max-width: 50%;
         padding-left: 0.25rem;
         padding-right: 0.25rem;
         margin-bottom: 0.5rem;
     }
-    
     .stat-item .h3 {
         font-size: 1.1rem !important;
     }
@@ -282,29 +277,23 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
     .stat-item .fa-2x {
         font-size: 1.3rem !important;
     }
-    .stat-item .p-3 {
+    .stat-item .p-2 {
         padding: 0.5rem !important;
     }
     
-    /* Filtres : tous les champs en colonne sur mobile */
-    .row.g-2.g-sm-3 .col-6,
-    .row.g-2.g-sm-3 .col-12 {
+    /* Filtres en colonne */
+    .row.g-2.g-sm-3 > [class*=\"col-\"] {
         flex: 0 0 100%;
         max-width: 100%;
         margin-bottom: 0.5rem;
     }
     
-    .row.g-2.g-sm-3 .col-lg-3 .input-group {
-        width: 100%;
-    }
-    
-    /* FORCER 2 CARTES PAR LIGNE SUR MOBILE */
-    .row.g-2.g-sm-3 .col-6 {
+    /* ✅ 2 CARTES PAR LIGNE SUR MOBILE */
+    .row.g-2.g-sm-3 > .col-6 {
         flex: 0 0 50%;
         max-width: 50%;
         padding-left: 0.25rem;
         padding-right: 0.25rem;
-        margin-bottom: 0.5rem;
     }
     
     .category-card .card-title {
@@ -313,20 +302,16 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
     .category-card .card-title small {
         font-size: 0.65rem;
     }
-    
     .category-image-container {
         height: 120px;
     }
-    
     .category-card .card-body {
         padding: 0.5rem !important;
     }
-    
     .category-card .btn-sm {
         font-size: 0.6rem;
         padding: 0.15rem 0.3rem;
     }
-    
     .category-badges .badge {
         font-size: 7px;
         padding: 2px 4px;
@@ -334,36 +319,22 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
     .category-badges .badge i {
         display: none;
     }
-    
-    .category-card .d-flex.justify-content-between.align-items-center.mb-3 {
-        flex-direction: column;
-        gap: 0.25rem;
+    .action-buttons-row {
+        gap: 0.15rem;
     }
-    .category-card .d-flex.justify-content-between.align-items-center.mb-3 > div {
-        width: 100%;
-        min-width: unset !important;
+    .action-buttons-row .btn {
+        flex: 1 1 100%;
+        font-size: 0.6rem;
+        padding: 0.2rem 0.3rem;
     }
-    
-    .d-flex.gap-2.mt-auto {
-        flex-wrap: wrap;
-    }
-    .d-flex.gap-2.mt-auto .btn {
-        flex: 1 1 calc(50% - 0.25rem);
-        font-size: 0.55rem;
-        padding: 0.15rem 0.2rem;
-    }
-    
     .dropdown-menu {
-        font-size: 0.8rem;
+        font-size: 0.85rem;
     }
     
-    .card-header .d-flex.gap-1.gap-sm-2 {
-        flex-wrap: wrap;
-        width: 100%;
-    }
-    .card-header .d-flex.gap-1.gap-sm-2 .btn {
-        flex: 1 1 auto;
-        min-width: calc(33% - 0.25rem);
+    /* ✅ BOUTON SUPPRIMER VISIBLE EN MOBILE */
+    .dropdown-menu .delete-category-btn {
+        padding: 0.65rem 1rem;
+        font-size: 0.9rem;
     }
 }
 
@@ -372,16 +343,6 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
         padding-left: 0.25rem !important;
         padding-right: 0.25rem !important;
     }
-    
-    /* Statistiques : 2 par ligne sur très petit */
-    .row.g-2 .col-6 {
-        flex: 0 0 50%;
-        max-width: 50%;
-        padding-left: 0.15rem;
-        padding-right: 0.15rem;
-        margin-bottom: 0.35rem;
-    }
-    
     .stat-item .h3 {
         font-size: 0.9rem !important;
     }
@@ -391,12 +352,12 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
     .stat-item .fa-2x {
         font-size: 1rem !important;
     }
-    .stat-item .p-3 {
+    .stat-item .p-2 {
         padding: 0.35rem !important;
     }
     
-    /* FORCER 2 CARTES PAR LIGNE SUR TRÈS PETIT ÉCRAN */
-    .row.g-2.g-sm-3 .col-6 {
+    /* 2 CARTES PAR LIGNE */
+    .row.g-2.g-sm-3 > .col-6 {
         flex: 0 0 50%;
         max-width: 50%;
         padding-left: 0.15rem;
@@ -407,69 +368,36 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
     .category-image-container {
         height: 90px;
     }
-    
     .category-card .card-title {
-        font-size: 0.65rem;
+        font-size: 0.7rem;
         line-height: 1.2;
     }
     .category-card .card-title small {
         font-size: 0.55rem;
     }
-    
     .category-card .card-body {
         padding: 0.35rem !important;
     }
-    
-    .category-card .card-text {
-        font-size: 0.55rem !important;
-        margin-bottom: 0.25rem !important;
-        line-height: 1.2;
-    }
-    
     .category-card .text-muted.small {
         font-size: 0.5rem !important;
     }
-    
     .category-badges .badge {
         font-size: 5px;
         padding: 1px 3px;
         border-radius: 2px;
     }
-    
-    .d-flex.gap-2.mt-auto .btn {
+    .action-buttons-row .btn {
         flex: 1 1 100%;
-        font-size: 0.45rem;
-        padding: 0.1rem 0.15rem;
-    }
-    
-    .category-card .dropdown .btn-sm {
         font-size: 0.5rem;
+        padding: 0.15rem 0.2rem;
+    }
+    .category-card .dropdown .btn-sm {
+        font-size: 0.55rem;
         padding: 0.1rem 0.2rem;
     }
-    
-    .card-header .d-flex.gap-1.gap-sm-2 .btn {
-        flex: 1 1 100%;
-        font-size: 0.55rem;
-        padding: 0.15rem 0.3rem;
-    }
-    
     .pagination .page-link {
         font-size: 0.65rem;
         padding: 0.25rem 0.5rem;
-    }
-    
-    .modal .btn-lg {
-        font-size: 0.75rem;
-        padding: 0.35rem 0.6rem;
-    }
-    
-    .category-card .d-flex.justify-content-between.align-items-center.mb-2.gap-1 {
-        flex-direction: row !important;
-        flex-wrap: wrap;
-    }
-    .category-card .d-flex.justify-content-between.align-items-center.mb-2.gap-1 > div {
-        flex: 1 1 calc(50% - 0.25rem);
-        min-width: unset !important;
     }
 }
 
@@ -487,27 +415,30 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
         yield from [];
     }
 
-    // line 423
+    // line 351
     /**
      * @return iterable<null|scalar|\Stringable>
      */
     public function block_body(array $context, array $blocks = []): iterable
     {
         $macros = $this->macros;
-        // line 424
+        // line 352
         yield "<div class=\"container-fluid px-2 px-md-4 py-2 py-md-3\">
-    <!-- ========== EN-TÊTE ========== -->
-    <div class=\"d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-3 mb-md-4 flex-wrap gap-2\">
+    <!-- ============================================
+         EN-TÊTE
+         ============================================ -->
+    <div class=\"page-header d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-3 mb-md-4 flex-wrap gap-2\">
         <div class=\"w-100 w-md-auto\">
             <h1 class=\"h4 h-md-3 mb-0 text-gray-800\">
-                <i class=\"fas fa-utensils me-2\"></i><span class=\"d-none d-sm-inline\">Gestion des sections de menu</span>
+                <i class=\"fas fa-utensils me-2\"></i>
+                <span class=\"d-none d-sm-inline\">Gestion des sections de menu</span>
                 <span class=\"d-inline d-sm-none\">Sections menu</span>
             </h1>
             <p class=\"text-muted mt-1 small d-none d-sm-block\">Organisez vos plats par catégories et sous-catégories</p>
         </div>
-        
-        <div class=\"d-flex align-items-center gap-2 gap-md-3 flex-wrap w-100 w-md-auto\">
-            <!-- Indicateur de quota -->
+
+        <div class=\"header-actions d-flex align-items-center gap-2 gap-md-3 flex-wrap w-100 w-md-auto\">
+            <!-- Quota -->
             <div class=\"card bg-light p-1 p-md-2 flex-grow-1 flex-md-grow-0 w-100 w-md-auto\" style=\"min-width: 100px;\">
                 <div class=\"d-flex align-items-center justify-content-center justify-content-md-start\">
                     <div class=\"me-1 me-md-2\">
@@ -518,33 +449,33 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
                     <div>
                         <small class=\"text-muted d-block small\" style=\"font-size: 0.5rem;\">Catégories quota</small>
                         <h5 class=\"mb-0 ";
-        // line 446
+        // line 377
         yield (((($tmp = ($context["quotaReached"] ?? null)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ("text-danger") : ("text-success"));
         yield "\" style=\"font-size: 0.8rem;\">
                             ";
-        // line 447
+        // line 378
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["activeCount"] ?? null), "html", null, true);
         yield " / ";
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["quota"] ?? null), "html", null, true);
         yield "
                             ";
-        // line 448
+        // line 379
         if ((($context["quota"] ?? null) == "Illimité")) {
-            // line 449
-            yield "                                <i class=\"fas fa-infinity text-info ms-1 small\"></i>
+            // line 380
+            yield "                                <i class=\"fas fa-infinity text-info ms-1\"></i>
                             ";
         }
-        // line 451
+        // line 382
         yield "                        </h5>
                     </div>
                 </div>
             </div>
 
             ";
-        // line 457
+        // line 388
         yield "            ";
         if ((($context["subscriptionInactiveCount"] ?? null) > 0)) {
-            // line 458
+            // line 389
             yield "            <div class=\"card bg-light p-1 p-md-2 flex-grow-1 flex-md-grow-0 w-100 w-md-auto\" style=\"min-width: 80px;\">
                 <div class=\"d-flex align-items-center justify-content-center justify-content-md-start\">
                     <div class=\"me-1 me-md-2\">
@@ -555,7 +486,7 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
                     <div>
                         <small class=\"text-muted d-block small\" style=\"font-size: 0.5rem;\">En attente</small>
                         <h5 class=\"mb-0\" style=\"font-size: 0.8rem;\">";
-            // line 467
+            // line 398
             yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["subscriptionInactiveCount"] ?? null), "html", null, true);
             yield "</h5>
                     </div>
@@ -563,32 +494,33 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
             </div>
             ";
         }
-        // line 472
+        // line 403
         yield "
             ";
-        // line 474
+        // line 405
         yield "            <a href=\"#\" id=\"newCategoryBtn\" class=\"btn btn-primary btn-sm flex-grow-1 flex-md-grow-0 w-100 w-md-auto\">
-                <i class=\"fas fa-plus-circle me-1\"></i> <span class=\"d-none d-sm-inline\">Nouvelle</span>
+                <i class=\"fas fa-plus-circle me-1\"></i>
+                <span class=\"d-none d-sm-inline\">Nouvelle</span>
             </a>
         </div>
     </div>
 
     ";
-        // line 481
+        // line 413
         yield "    ";
         if ((($context["quotaReached"] ?? null) && (($context["plan"] ?? null) != "premium"))) {
-            // line 482
+            // line 414
             yield "    <div class=\"alert alert-warning alert-dismissible fade show\" role=\"alert\">
         <div class=\"d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2\">
             <div>
                 <i class=\"fas fa-exclamation-triangle me-2\"></i>
                 <strong>Quota atteint !</strong> Vous avez utilisé vos ";
-            // line 486
+            // line 418
             yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["quota"] ?? null), "html", null, true);
             yield " catégories de plats dans le quota.
             </div>
             <a href=\"";
-            // line 488
+            // line 420
             yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_subscription_plans");
             yield "\" class=\"btn btn-warning btn-sm w-100 w-sm-auto\">
                 <i class=\"fas fa-arrow-up me-1\"></i> Voir les offres
@@ -598,18 +530,18 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
     </div>
     ";
         }
-        // line 495
+        // line 427
         yield "
     ";
-        // line 497
+        // line 429
         yield "    ";
         $context['_parent'] = $context;
-        $context['_seq'] = CoreExtension::ensureTraversable(CoreExtension::getAttribute($this->env, $this->source, ($context["app"] ?? null), "flashes", ["success"], "method", false, false, false, 497));
+        $context['_seq'] = CoreExtension::ensureTraversable(CoreExtension::getAttribute($this->env, $this->source, ($context["app"] ?? null), "flashes", ["success"], "method", false, false, false, 429));
         foreach ($context['_seq'] as $context["_key"] => $context["message"]) {
-            // line 498
+            // line 430
             yield "        <div class=\"alert alert-success alert-dismissible fade show\" role=\"alert\">
             <i class=\"fas fa-check-circle me-2\"></i> ";
-            // line 499
+            // line 431
             yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($context["message"], "html", null, true);
             yield "
             <button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button>
@@ -619,17 +551,15 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
         $_parent = $context['_parent'];
         unset($context['_seq'], $context['_key'], $context['message'], $context['_parent']);
         $context = array_intersect_key($context, $_parent) + $_parent;
-        // line 503
-        yield "    
-    ";
-        // line 504
+        // line 435
+        yield "    ";
         $context['_parent'] = $context;
-        $context['_seq'] = CoreExtension::ensureTraversable(CoreExtension::getAttribute($this->env, $this->source, ($context["app"] ?? null), "flashes", ["error"], "method", false, false, false, 504));
+        $context['_seq'] = CoreExtension::ensureTraversable(CoreExtension::getAttribute($this->env, $this->source, ($context["app"] ?? null), "flashes", ["error"], "method", false, false, false, 435));
         foreach ($context['_seq'] as $context["_key"] => $context["message"]) {
-            // line 505
+            // line 436
             yield "        <div class=\"alert alert-danger alert-dismissible fade show\" role=\"alert\">
             <i class=\"fas fa-exclamation-circle me-2\"></i> ";
-            // line 506
+            // line 437
             yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($context["message"], "html", null, true);
             yield "
             <button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\"></button>
@@ -639,17 +569,19 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
         $_parent = $context['_parent'];
         unset($context['_seq'], $context['_key'], $context['message'], $context['_parent']);
         $context = array_intersect_key($context, $_parent) + $_parent;
-        // line 510
+        // line 441
         yield "
-    <!-- ========== STATISTIQUES ========== -->
-    <div class=\"card shadow mb-3 mb-md-4\">
+    <!-- ============================================
+         STATISTIQUES
+         ============================================ -->
+    <div class=\"card border-0 shadow-sm mb-3 mb-md-4\">
         <div class=\"card-header bg-white py-2 py-md-3\">
             <h5 class=\"mb-0 small\">
-                <i class=\"fas fa-chart-pie me-2\"></i><span class=\"d-none d-sm-inline\">Statistiques selon les filtres</span>
+                <i class=\"fas fa-chart-pie me-2 text-primary\"></i>
+                <span class=\"d-none d-sm-inline\">Statistiques selon les filtres</span>
             </h5>
         </div>
         <div class=\"card-body p-2 p-sm-3\">
-            <!-- Ligne 1 : 4 cartes -->
             <div class=\"row g-2 mb-2\">
                 <div class=\"col-6 col-md-3\">
                     <div class=\"stat-item p-2 p-sm-3 bg-light rounded h-100\">
@@ -657,7 +589,7 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
                             <div>
                                 <span class=\"text-primary text-uppercase small fw-bold d-block\">Total</span>
                                 <h3 class=\"mb-0\">";
-        // line 526
+        // line 459
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["totalFiltered"] ?? null), "html", null, true);
         yield "</h3>
                             </div>
@@ -671,7 +603,7 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
                             <div>
                                 <span class=\"text-success text-uppercase small fw-bold d-block\">Actives</span>
                                 <h3 class=\"mb-0 text-success\">";
-        // line 537
+        // line 470
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["activeFiltered"] ?? null), "html", null, true);
         yield "</h3>
                             </div>
@@ -685,7 +617,7 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
                             <div>
                                 <span class=\"text-danger text-uppercase small fw-bold d-block\">Inactives</span>
                                 <h3 class=\"mb-0 text-danger\">";
-        // line 548
+        // line 481
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["inactiveFiltered"] ?? null), "html", null, true);
         yield "</h3>
                             </div>
@@ -699,7 +631,7 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
                             <div>
                                 <span class=\"text-info text-uppercase small fw-bold d-block\">Principales</span>
                                 <h3 class=\"mb-0 text-info\">";
-        // line 559
+        // line 492
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["mainFiltered"] ?? null), "html", null, true);
         yield "</h3>
                             </div>
@@ -708,18 +640,14 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
                     </div>
                 </div>
             </div>
-            
-            <!-- ✅ Ligne 2 : 3 cartes - CORRIGÉ POUR MOBILE -->
             <div class=\"row g-2\">
-                ";
-        // line 570
-        yield "                <div class=\"col-6 col-md-4\">
+                <div class=\"col-6 col-md-4\">
                     <div class=\"stat-item p-2 p-sm-3 bg-light rounded h-100\">
                         <div class=\"d-flex justify-content-between align-items-center\">
                             <div>
                                 <span class=\"text-warning text-uppercase small fw-bold d-block\">Sous-catég.</span>
                                 <h3 class=\"mb-0 text-warning\">";
-        // line 575
+        // line 505
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["subFiltered"] ?? null), "html", null, true);
         yield "</h3>
                             </div>
@@ -727,16 +655,13 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
                         </div>
                     </div>
                 </div>
-                
-                ";
-        // line 583
-        yield "                <div class=\"col-6 col-md-4\">
+                <div class=\"col-6 col-md-4\">
                     <div class=\"stat-item p-2 p-sm-3 bg-light rounded h-100\">
                         <div class=\"d-flex justify-content-between align-items-center\">
                             <div>
-                                <span class=\"text-info text-uppercase small fw-bold d-block\">Abonnement actif</span>
+                                <span class=\"text-info text-uppercase small fw-bold d-block\">Abon. actif</span>
                                 <h3 class=\"mb-0 text-info\">";
-        // line 588
+        // line 516
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["subscriptionActiveFiltered"] ?? null), "html", null, true);
         yield "</h3>
                             </div>
@@ -744,16 +669,13 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
                         </div>
                     </div>
                 </div>
-                
-                ";
-        // line 596
-        yield "                <div class=\"col-12 col-md-4\">
+                <div class=\"col-12 col-md-4\">
                     <div class=\"stat-item p-2 p-sm-3 bg-light rounded h-100\">
                         <div class=\"d-flex justify-content-between align-items-center\">
                             <div>
-                                <span class=\"text-secondary text-uppercase small fw-bold d-block\">Abonnement inactif</span>
+                                <span class=\"text-secondary text-uppercase small fw-bold d-block\">Abon. inactif</span>
                                 <h3 class=\"mb-0 text-secondary\">";
-        // line 601
+        // line 527
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["subscriptionInactiveFiltered"] ?? null), "html", null, true);
         yield "</h3>
                             </div>
@@ -765,148 +687,149 @@ class __TwigTemplate_d32cae4c0b03f24e0722d3ae551b482b extends Template
         </div>
     </div>
 
-    <!-- ========== FILTRES ========== -->
-    <div class=\"card shadow mb-3 mb-md-4\">
+    <!-- ============================================
+         FILTRES
+         ============================================ -->
+    <div class=\"card border-0 shadow-sm mb-3 mb-md-4\">
         <div class=\"card-header bg-white py-2 py-md-3 d-flex justify-content-between align-items-center flex-wrap gap-2\">
             <h5 class=\"mb-0 small\">
-                <i class=\"fas fa-filter me-2\"></i><span class=\"d-none d-sm-inline\">Filtres</span>
+                <i class=\"fas fa-filter me-2 text-primary\"></i>
+                <span class=\"d-none d-sm-inline\">Filtres</span>
             </h5>
-            <div class=\"d-flex gap-1 gap-sm-2 flex-wrap w-100 w-md-auto\">
-                <button type=\"submit\" form=\"filter-form\" class=\"btn btn-primary btn-sm flex-grow-1 flex-md-grow-0\">
-                    <i class=\"fas fa-filter me-1\"></i> <span class=\"d-none d-sm-inline\">Filtrer</span>
-                </button>
+            ";
+        // line 547
+        yield "            <div class=\"d-flex gap-1 gap-sm-2 flex-wrap ms-auto\">
                 <a href=\"";
-        // line 621
+        // line 548
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_category_recipe_index");
-        yield "\" class=\"btn btn-outline-secondary btn-sm flex-grow-1 flex-md-grow-0\">
-                    <i class=\"fas fa-undo me-1\"></i> <span class=\"d-none d-sm-inline\">Effacer</span>
+        yield "\" class=\"btn btn-outline-secondary btn-sm\">
+                    <i class=\"fas fa-undo me-1\"></i>
+                    <span class=\"d-none d-sm-inline\">Effacer</span>
                 </a>
+                <button type=\"submit\" form=\"filter-form\" class=\"btn btn-primary btn-sm\">
+                    <i class=\"fas fa-search me-1\"></i>
+                    <span class=\"d-none d-sm-inline\">Filtrer</span>
+                </button>
             </div>
         </div>
-        <div class=\"card-body p-2 p-sm-3\">
+        <div class=\"card-body bg-white p-2 p-sm-3\">
             <form method=\"get\" id=\"filter-form\" class=\"row g-2 g-sm-3\">
-                <!-- Ligne 1 : 5 filtres -->
                 <div class=\"col-12 col-sm-6 col-lg-3\">
-                    <label for=\"search\" class=\"form-label fw-bold small mb-1\">
+                    <label for=\"search\" class=\"form-label fw-semibold small mb-1\">
                         <i class=\"fas fa-search text-primary me-1\"></i>Rechercher
                     </label>
-                    <div class=\"input-group\">
-                        <span class=\"input-group-text bg-white border-end-0\">
-                            <i class=\"fas fa-search text-muted\"></i>
-                        </span>
-                        <input type=\"text\" name=\"search\" id=\"search\" value=\"";
-        // line 637
+                    <input type=\"text\" name=\"search\" id=\"search\" value=\"";
+        // line 564
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["search"] ?? null), "html", null, true);
         yield "\" 
-                            class=\"form-control form-control-sm border-start-0\" placeholder=\"Nom, description...\">
-                    </div>
+                        class=\"form-control form-control-sm\" placeholder=\"Nom, description...\">
                 </div>
-                
+
                 <div class=\"col-6 col-sm-6 col-lg-2\">
-                    <label for=\"status\" class=\"form-label fw-bold small mb-1\">
+                    <label for=\"status\" class=\"form-label fw-semibold small mb-1\">
                         <i class=\"fas fa-toggle-on text-success me-1\"></i>Statut
                     </label>
                     <select name=\"status\" id=\"status\" class=\"form-select form-select-sm\">
                         <option value=\"all\" ";
-        // line 647
+        // line 573
         yield (((($context["status"] ?? null) == "all")) ? ("selected") : (""));
         yield ">Tous</option>
                         <option value=\"active\" ";
-        // line 648
+        // line 574
         yield (((($context["status"] ?? null) == "active")) ? ("selected") : (""));
         yield ">Actives</option>
                         <option value=\"inactive\" ";
-        // line 649
+        // line 575
         yield (((($context["status"] ?? null) == "inactive")) ? ("selected") : (""));
         yield ">Inactives</option>
                     </select>
                 </div>
-                
+
                 <div class=\"col-6 col-sm-6 col-lg-2\">
-                    <label for=\"type\" class=\"form-label fw-bold small mb-1\">
+                    <label for=\"type\" class=\"form-label fw-semibold small mb-1\">
                         <i class=\"fas fa-sitemap text-info me-1\"></i>Type
                     </label>
                     <select name=\"type\" id=\"type\" class=\"form-select form-select-sm\">
                         <option value=\"all\" ";
-        // line 658
+        // line 584
         yield (((($context["type"] ?? null) == "all")) ? ("selected") : (""));
         yield ">Tous</option>
                         <option value=\"main\" ";
-        // line 659
+        // line 585
         yield (((($context["type"] ?? null) == "main")) ? ("selected") : (""));
         yield ">Principales</option>
                         <option value=\"sub\" ";
-        // line 660
+        // line 586
         yield (((($context["type"] ?? null) == "sub")) ? ("selected") : (""));
         yield ">Sous-catégories</option>
                     </select>
                 </div>
 
                 <div class=\"col-6 col-sm-6 col-lg-2\">
-                    <label for=\"sub_status\" class=\"form-label fw-bold small mb-1\">
+                    <label for=\"sub_status\" class=\"form-label fw-semibold small mb-1\">
                         <i class=\"fas fa-credit-card text-warning me-1\"></i>Abonnement
                     </label>
                     <select name=\"sub_status\" id=\"sub_status\" class=\"form-select form-select-sm\">
                         <option value=\"all\" ";
-        // line 669
+        // line 595
         yield (((($context["subStatus"] ?? null) == "all")) ? ("selected") : (""));
         yield ">Tous</option>
                         <option value=\"active\" ";
-        // line 670
+        // line 596
         yield (((($context["subStatus"] ?? null) == "active")) ? ("selected") : (""));
         yield ">Actif</option>
                         <option value=\"inactive\" ";
-        // line 671
+        // line 597
         yield (((($context["subStatus"] ?? null) == "inactive")) ? ("selected") : (""));
         yield ">Inactif</option>
                     </select>
                 </div>
 
                 <div class=\"col-6 col-sm-6 col-lg-3\">
-                    <label for=\"promotion\" class=\"form-label fw-bold small mb-1\">
+                    <label for=\"promotion\" class=\"form-label fw-semibold small mb-1\">
                         <i class=\"fas fa-tags text-danger me-1\"></i>Promotion
                     </label>
-                    <select name=\"promotion\" id=\"promotion\" class=\"form-select form-select-sm\" style=\"width: 100%;\">
+                    <select name=\"promotion\" id=\"promotion\" class=\"form-select form-select-sm\">
                         <option value=\"\">🎯 Toutes</option>
                         ";
-        // line 681
+        // line 607
         $context['_parent'] = $context;
         $context['_seq'] = CoreExtension::ensureTraversable(($context["promotions"] ?? null));
         foreach ($context['_seq'] as $context["_key"] => $context["promotion"]) {
-            // line 682
+            // line 608
             yield "                            <option value=\"";
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["promotion"], "id", [], "any", false, false, false, 682), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["promotion"], "id", [], "any", false, false, false, 608), "html", null, true);
             yield "\" ";
-            yield (((($context["selectedPromotion"] ?? null) == CoreExtension::getAttribute($this->env, $this->source, $context["promotion"], "id", [], "any", false, false, false, 682))) ? ("selected") : (""));
+            yield (((($context["selectedPromotion"] ?? null) == CoreExtension::getAttribute($this->env, $this->source, $context["promotion"], "id", [], "any", false, false, false, 608))) ? ("selected") : (""));
             yield ">
                                 ";
-            // line 683
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["promotion"], "name", [], "any", false, false, false, 683), "html", null, true);
+            // line 609
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["promotion"], "name", [], "any", false, false, false, 609), "html", null, true);
             yield "
                                 ";
-            // line 684
-            if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["promotion"], "discountPercentage", [], "any", false, false, false, 684)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                // line 685
+            // line 610
+            if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["promotion"], "discountPercentage", [], "any", false, false, false, 610)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                // line 611
                 yield "                                    (-";
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["promotion"], "discountPercentage", [], "any", false, false, false, 685), "html", null, true);
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["promotion"], "discountPercentage", [], "any", false, false, false, 611), "html", null, true);
                 yield "%)
                                 ";
-            } elseif ((($tmp = CoreExtension::getAttribute($this->env, $this->source,             // line 686
-$context["promotion"], "discountAmount", [], "any", false, false, false, 686)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                // line 687
+            } elseif ((($tmp = CoreExtension::getAttribute($this->env, $this->source,             // line 612
+$context["promotion"], "discountAmount", [], "any", false, false, false, 612)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                // line 613
                 yield "                                    (-";
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Twig\Extension\CoreExtension']->formatNumber(CoreExtension::getAttribute($this->env, $this->source, $context["promotion"], "discountAmount", [], "any", false, false, false, 687), 0, ",", " "), "html", null, true);
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Twig\Extension\CoreExtension']->formatNumber(CoreExtension::getAttribute($this->env, $this->source, $context["promotion"], "discountAmount", [], "any", false, false, false, 613), 0, ",", " "), "html", null, true);
                 yield " FCFA)
                                 ";
             }
-            // line 689
+            // line 615
             yield "                            </option>
                         ";
         }
         $_parent = $context['_parent'];
         unset($context['_seq'], $context['_key'], $context['promotion'], $context['_parent']);
         $context = array_intersect_key($context, $_parent) + $_parent;
-        // line 691
+        // line 617
         yield "                    </select>
                 </div>
             </form>
@@ -914,82 +837,87 @@ $context["promotion"], "discountAmount", [], "any", false, false, false, 686)) &
     </div>
 
     ";
-        // line 698
+        // line 624
         yield "    ";
         if (((($context["subStatus"] ?? null) == "inactive") && (($context["subscriptionInactiveFiltered"] ?? null) > 0))) {
-            // line 699
+            // line 625
             yield "        <div class=\"alert alert-info mb-3 mb-md-4 small\">
             <i class=\"fas fa-info-circle me-2\"></i>
             <strong>";
-            // line 701
+            // line 627
             yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["subscriptionInactiveFiltered"] ?? null), "html", null, true);
             yield " catégorie(s)</strong> désactivées par abonnement.
         </div>
     ";
         }
-        // line 704
+        // line 630
         yield "
-    <!-- ========== GRILLE DE CARTES ========== -->
+    <!-- ============================================
+         GRILLE CATÉGORIES
+         ============================================ -->
     <div class=\"row g-2 g-sm-3\">
         ";
-        // line 707
+        // line 635
         $context['_parent'] = $context;
         $context['_seq'] = CoreExtension::ensureTraversable(($context["categories"] ?? null));
         $context['_iterated'] = false;
         foreach ($context['_seq'] as $context["_key"] => $context["category"]) {
-            // line 708
+            // line 636
             yield "        <div class=\"col-6 col-md-4 col-lg-3 col-xl-3\">
             <div class=\"card category-card h-100 shadow-sm ";
-            // line 709
-            yield (((($tmp =  !CoreExtension::getAttribute($this->env, $this->source, $context["category"], "subscriptionActive", [], "any", false, false, false, 709)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ("border-warning") : (""));
+            // line 637
+            yield (((($tmp =  !CoreExtension::getAttribute($this->env, $this->source, $context["category"], "subscriptionActive", [], "any", false, false, false, 637)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ("border-warning") : (""));
             yield "\">
                 <!-- Image -->
                 <div class=\"category-image-container\">
                     ";
-            // line 712
-            if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["category"], "image", [], "any", false, false, false, 712)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                // line 713
+            // line 640
+            if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["category"], "image", [], "any", false, false, false, 640)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                // line 641
                 yield "                        <img src=\"";
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl(("uploads/categories_plats/" . CoreExtension::getAttribute($this->env, $this->source, $context["category"], "image", [], "any", false, false, false, 713))), "html", null, true);
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl(("uploads/categories_plats/" . CoreExtension::getAttribute($this->env, $this->source, $context["category"], "image", [], "any", false, false, false, 641))), "html", null, true);
                 yield "\" 
                             alt=\"";
-                // line 714
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "name", [], "any", false, false, false, 714), "html", null, true);
+                // line 642
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "name", [], "any", false, false, false, 642), "html", null, true);
                 yield "\"
                             class=\"category-image\">
                     ";
             } else {
-                // line 717
+                // line 645
                 yield "                        <div class=\"category-image-placeholder\">
-                            <i class=\"fas fa-utensils fa-3x fa-sm-4x text-muted\"></i>
+                            <i class=\"fas fa-utensils fa-3x text-muted\"></i>
                         </div>
                     ";
             }
-            // line 721
+            // line 649
             yield "                </div>
 
                 <!-- Contenu -->
                 <div class=\"card-body d-flex flex-column p-2 p-sm-3\">
-                    <!-- Titre avec bouton burger -->
+                    <!-- Titre + burger -->
                     <div class=\"d-flex justify-content-between align-items-start mb-1\">
                         <h5 class=\"card-title text-truncate mb-0 small\" title=\"";
-            // line 727
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "name", [], "any", false, false, false, 727), "html", null, true);
+            // line 655
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "name", [], "any", false, false, false, 655), "html", null, true);
             yield "\">
                             ";
-            // line 728
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $this->extensions['Twig\Extra\String\StringExtension']->createUnicodeString(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "name", [], "any", false, false, false, 728)), "truncate", [16], "method", false, false, false, 728), "html", null, true);
+            // line 656
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $this->extensions['Twig\Extra\String\StringExtension']->createUnicodeString(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "name", [], "any", false, false, false, 656)), "truncate", [18], "method", false, false, false, 656), "html", null, true);
             yield "
                             ";
-            // line 729
-            if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["category"], "parent", [], "any", false, false, false, 729)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                // line 730
-                yield "                                <br><small class=\"text-muted\"><i class=\"fas fa-level-up-alt me-1\"></i>";
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $this->extensions['Twig\Extra\String\StringExtension']->createUnicodeString(CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, $context["category"], "parent", [], "any", false, false, false, 730), "name", [], "any", false, false, false, 730)), "truncate", [12], "method", false, false, false, 730), "html", null, true);
-                yield "</small>
+            // line 657
+            if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["category"], "parent", [], "any", false, false, false, 657)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                // line 658
+                yield "                                <br><small class=\"text-muted\">
+                                    <i class=\"fas fa-level-up-alt me-1\"></i>";
+                // line 659
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $this->extensions['Twig\Extra\String\StringExtension']->createUnicodeString(CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, $context["category"], "parent", [], "any", false, false, false, 659), "name", [], "any", false, false, false, 659)), "truncate", [12], "method", false, false, false, 659), "html", null, true);
+                yield "
+                                </small>
                             ";
             }
-            // line 732
+            // line 662
             yield "                        </h5>
                         <div class=\"dropdown ms-1 flex-shrink-0\">
                             <button class=\"btn btn-sm btn-light p-1\" type=\"button\" data-bs-toggle=\"dropdown\">
@@ -998,184 +926,191 @@ $context["promotion"], "discountAmount", [], "any", false, false, false, 686)) &
                             <ul class=\"dropdown-menu dropdown-menu-end\">
                                 <li>
                                     <a class=\"dropdown-item\" href=\"";
-            // line 739
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_category_recipe_show", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 739)]), "html", null, true);
+            // line 669
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_category_recipe_show", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 669)]), "html", null, true);
             yield "\">
                                         <i class=\"fas fa-eye me-2\"></i> Voir
                                     </a>
                                 </li>
                                 <li>
                                     <a class=\"dropdown-item\" href=\"";
-            // line 744
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_category_recipe_edit", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 744)]), "html", null, true);
+            // line 674
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_category_recipe_edit", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 674)]), "html", null, true);
             yield "\">
                                         <i class=\"fas fa-edit me-2\"></i> Modifier
                                     </a>
                                 </li>
                                 <li>
                                     ";
-            // line 749
-            if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["category"], "subscriptionActive", [], "any", false, false, false, 749)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                // line 750
+            // line 679
+            if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["category"], "subscriptionActive", [], "any", false, false, false, 679)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                // line 680
                 yield "                                        <button type=\"button\" 
                                                 class=\"dropdown-item toggle-category-btn\"
                                                 data-category-id=\"";
-                // line 752
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 752), "html", null, true);
+                // line 682
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 682), "html", null, true);
                 yield "\"
                                                 data-category-name=\"";
-                // line 753
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "name", [], "any", false, false, false, 753), "html", null, true);
+                // line 683
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "name", [], "any", false, false, false, 683), "html", null, true);
                 yield "\"
                                                 data-current-status=\"";
-                // line 754
-                yield (((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["category"], "isActive", [], "any", false, false, false, 754)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ("active") : ("inactive"));
+                // line 684
+                yield (((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["category"], "isActive", [], "any", false, false, false, 684)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ("active") : ("inactive"));
                 yield "\"
                                                 data-token=\"";
-                // line 755
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getRuntime('Symfony\Component\Form\FormRenderer')->renderCsrfToken(("toggle-status" . CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 755))), "html", null, true);
+                // line 685
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getRuntime('Symfony\Component\Form\FormRenderer')->renderCsrfToken(("toggle-status" . CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 685))), "html", null, true);
                 yield "\">
                                             <i class=\"fas ";
-                // line 756
-                yield (((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["category"], "isActive", [], "any", false, false, false, 756)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ("fa-toggle-on") : ("fa-toggle-off"));
+                // line 686
+                yield (((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["category"], "isActive", [], "any", false, false, false, 686)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ("fa-toggle-on") : ("fa-toggle-off"));
                 yield " me-2\"></i>
                                             ";
-                // line 757
-                yield (((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["category"], "isActive", [], "any", false, false, false, 757)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ("Désactiver") : ("Activer"));
+                // line 687
+                yield (((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["category"], "isActive", [], "any", false, false, false, 687)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ("Désactiver") : ("Activer"));
                 yield "
                                         </button>
                                     ";
             } else {
-                // line 760
+                // line 690
                 yield "                                        <span class=\"dropdown-item text-muted disabled\">
                                             <i class=\"fas fa-ban me-2\"></i> Non disponible
                                         </span>
                                     ";
             }
-            // line 764
+            // line 694
             yield "                                </li>
                                 <li><hr class=\"dropdown-divider\"></li>
                                 <li>
                                     ";
-            // line 767
+            // line 697
             if ((($tmp = $this->extensions['Symfony\Bridge\Twig\Extension\SecurityExtension']->isGranted("ROLE_ADMIN")) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                // line 768
-                yield "                                        <button type=\"button\" class=\"dropdown-item text-danger delete-category-btn\"
+                // line 698
+                yield "                                        ";
+                // line 699
+                yield "                                        <button type=\"button\" 
+                                                class=\"dropdown-item delete-category-btn\"
                                                 data-category-id=\"";
-                // line 769
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 769), "html", null, true);
+                // line 701
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 701), "html", null, true);
                 yield "\"
                                                 data-category-name=\"";
-                // line 770
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "name", [], "any", false, false, false, 770), "html", null, true);
+                // line 702
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "name", [], "any", false, false, false, 702), "html", null, true);
                 yield "\"
                                                 data-has-recipes=\"";
-                // line 771
-                yield (((Twig\Extension\CoreExtension::length($this->env->getCharset(), CoreExtension::getAttribute($this->env, $this->source, $context["category"], "recipes", [], "any", false, false, false, 771)) > 0)) ? ("true") : ("false"));
+                // line 703
+                yield (((Twig\Extension\CoreExtension::length($this->env->getCharset(), CoreExtension::getAttribute($this->env, $this->source, $context["category"], "recipes", [], "any", false, false, false, 703)) > 0)) ? ("true") : ("false"));
                 yield "\"
                                                 data-has-children=\"";
-                // line 772
-                yield (((Twig\Extension\CoreExtension::length($this->env->getCharset(), CoreExtension::getAttribute($this->env, $this->source, $context["category"], "children", [], "any", false, false, false, 772)) > 0)) ? ("true") : ("false"));
+                // line 704
+                yield (((Twig\Extension\CoreExtension::length($this->env->getCharset(), CoreExtension::getAttribute($this->env, $this->source, $context["category"], "children", [], "any", false, false, false, 704)) > 0)) ? ("true") : ("false"));
                 yield "\"
                                                 data-token=\"";
-                // line 773
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getRuntime('Symfony\Component\Form\FormRenderer')->renderCsrfToken(("delete" . CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 773))), "html", null, true);
+                // line 705
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getRuntime('Symfony\Component\Form\FormRenderer')->renderCsrfToken(("delete" . CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 705))), "html", null, true);
                 yield "\">
-                                            <i class=\"fas fa-trash me-2\"></i> Supprimer
+                                            <i class=\"fas fa-trash me-2\"></i> <strong>Supprimer</strong>
                                         </button>
                                     ";
             }
-            // line 777
+            // line 709
             yield "                                </li>
                             </ul>
                         </div>
                     </div>
 
                     <!-- Description -->
-                    <p class=\"card-text text-muted small mb-2 d-none d-sm-block\">
+                    <p class=\"text-muted small mb-2 d-none d-sm-block\">
                         ";
-            // line 784
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $this->extensions['Twig\Extra\String\StringExtension']->createUnicodeString(((CoreExtension::getAttribute($this->env, $this->source, $context["category"], "description", [], "any", true, true, false, 784)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "description", [], "any", false, false, false, 784), "Aucune description")) : ("Aucune description"))), "truncate", [60, "..."], "method", false, false, false, 784), "html", null, true);
+            // line 716
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $this->extensions['Twig\Extra\String\StringExtension']->createUnicodeString(((CoreExtension::getAttribute($this->env, $this->source, $context["category"], "description", [], "any", true, true, false, 716)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "description", [], "any", false, false, false, 716), "Aucune description")) : ("Aucune description"))), "truncate", [60, "..."], "method", false, false, false, 716), "html", null, true);
             yield "
                     </p>
-                    <p class=\"card-text text-muted small mb-2 d-block d-sm-none\">
+                    <p class=\"text-muted small mb-2 d-block d-sm-none\">
                         ";
-            // line 787
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $this->extensions['Twig\Extra\String\StringExtension']->createUnicodeString(((CoreExtension::getAttribute($this->env, $this->source, $context["category"], "description", [], "any", true, true, false, 787)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "description", [], "any", false, false, false, 787), "Aucune description")) : ("Aucune description"))), "truncate", [35, "..."], "method", false, false, false, 787), "html", null, true);
+            // line 719
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $this->extensions['Twig\Extra\String\StringExtension']->createUnicodeString(((CoreExtension::getAttribute($this->env, $this->source, $context["category"], "description", [], "any", true, true, false, 719)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "description", [], "any", false, false, false, 719), "Aucune description")) : ("Aucune description"))), "truncate", [35, "..."], "method", false, false, false, 719), "html", null, true);
             yield "
                     </p>
-                    
+
                     <!-- Badges -->
                     <div class=\"category-badges\">
                         ";
-            // line 792
-            if ((($tmp =  !CoreExtension::getAttribute($this->env, $this->source, $context["category"], "subscriptionActive", [], "any", false, false, false, 792)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                // line 793
+            // line 724
+            if ((($tmp =  !CoreExtension::getAttribute($this->env, $this->source, $context["category"], "subscriptionActive", [], "any", false, false, false, 724)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                // line 725
                 yield "                            <span class=\"badge bg-warning text-dark\">
                                 <i class=\"fas fa-clock fa-xs me-1 d-none d-sm-inline\"></i> En attente
                             </span>
                         ";
-            } elseif ((($tmp = CoreExtension::getAttribute($this->env, $this->source,             // line 796
-$context["category"], "isActive", [], "any", false, false, false, 796)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                // line 797
+            } elseif ((($tmp = CoreExtension::getAttribute($this->env, $this->source,             // line 728
+$context["category"], "isActive", [], "any", false, false, false, 728)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                // line 729
                 yield "                            <span class=\"badge bg-success\">
                                 <i class=\"fas fa-check-circle fa-xs me-1 d-none d-sm-inline\"></i> Active
                             </span>
                         ";
             } else {
-                // line 801
+                // line 733
                 yield "                            <span class=\"badge bg-danger\">
                                 <i class=\"fas fa-pause-circle fa-xs me-1 d-none d-sm-inline\"></i> Désactivée
                             </span>
                         ";
             }
-            // line 805
+            // line 737
             yield "                        ";
-            if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["category"], "subscriptionActive", [], "any", false, false, false, 805)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                // line 806
+            if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["category"], "subscriptionActive", [], "any", false, false, false, 737)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                // line 738
                 yield "                            <span class=\"badge bg-info d-none d-sm-inline\">
                                 <i class=\"fas fa-database fa-xs me-1\"></i> Quota
                             </span>
                         ";
             }
-            // line 810
+            // line 742
             yield "                    </div>
 
-                    <!-- Compteurs Recettes & Sous-catégories -->
-                    <div class=\"d-flex justify-content-between align-items-center mb-2 gap-1\">
-                        <div class=\"text-center px-1 py-1 bg-light rounded flex-fill\" style=\"font-size: 0.7rem;\">
-                            <i class=\"fas fa-utensils text-primary me-1\"></i>
-                            <span class=\"fw-bold\">";
-            // line 816
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(Twig\Extension\CoreExtension::length($this->env->getCharset(), CoreExtension::getAttribute($this->env, $this->source, $context["category"], "recipes", [], "any", false, false, false, 816)), "html", null, true);
-            yield "</span>
-                            <small class=\"text-muted d-block\" style=\"font-size: 0.55rem;\">Articles</small>
+                    <!-- Compteurs -->
+                    <div class=\"row g-0 mb-2\">
+                        <div class=\"col-6\">
+                            <small class=\"text-muted d-block\">Articles</small>
+                            <span class=\"fw-bold text-primary small\">
+                                <i class=\"fas fa-utensils me-1\"></i>";
+            // line 749
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(Twig\Extension\CoreExtension::length($this->env->getCharset(), CoreExtension::getAttribute($this->env, $this->source, $context["category"], "recipes", [], "any", false, false, false, 749)), "html", null, true);
+            yield "
+                            </span>
                         </div>
-                        <div class=\"text-center px-1 py-1 bg-light rounded flex-fill\" style=\"font-size: 0.7rem;\">
-                            <i class=\"fas fa-sitemap text-info me-1\"></i>
-                            <span class=\"fw-bold\">";
-            // line 821
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(Twig\Extension\CoreExtension::length($this->env->getCharset(), CoreExtension::getAttribute($this->env, $this->source, $context["category"], "children", [], "any", false, false, false, 821)), "html", null, true);
-            yield "</span>
-                            <small class=\"text-muted d-block\" style=\"font-size: 0.55rem;\">sous-catég.</small>
+                        <div class=\"col-6 text-end\">
+                            <small class=\"text-muted d-block\">Sous-cat.</small>
+                            <span class=\"fw-bold text-info small\">
+                                <i class=\"fas fa-sitemap me-1\"></i>";
+            // line 755
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(Twig\Extension\CoreExtension::length($this->env->getCharset(), CoreExtension::getAttribute($this->env, $this->source, $context["category"], "children", [], "any", false, false, false, 755)), "html", null, true);
+            yield "
+                            </span>
                         </div>
                     </div>
 
-                    <!-- Boutons d'action secondaires -->
-                    <div class=\"d-flex gap-1 mt-auto flex-wrap\">
+                    <!-- Actions secondaires -->
+                    <div class=\"action-buttons-row\">
                         <a href=\"";
-            // line 828
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_category_recipe_recipes", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 828)]), "html", null, true);
+            // line 762
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_category_recipe_recipes", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 762)]), "html", null, true);
             yield "\" 
-                           class=\"btn btn-sm btn-outline-info flex-fill\" style=\"font-size: 0.6rem;\">
-                            <i class=\"fas fa-list\"></i> <span class=\"d-none d-sm-inline\">Articles</span>
+                           class=\"btn btn-sm btn-outline-info\">
+                            <i class=\"fas fa-list\"></i>
+                            <span class=\"d-none d-sm-inline\">Articles</span>
                         </a>
                         <a href=\"";
-            // line 832
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_category_recipe_promotions", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 832)]), "html", null, true);
+            // line 767
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_category_recipe_promotions", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 767)]), "html", null, true);
             yield "\" 
-                           class=\"btn btn-sm btn-outline-warning flex-fill\" style=\"font-size: 0.6rem;\">
-                            <i class=\"fas fa-percent me-1\"></i> <span class=\"d-none d-sm-inline\">Promotions</span>
+                           class=\"btn btn-sm btn-outline-warning\">
+                            <i class=\"fas fa-percent\"></i>
+                            <span class=\"d-none d-sm-inline\">Promos</span>
                         </a>
                     </div>
                 </div>
@@ -1184,18 +1119,18 @@ $context["category"], "isActive", [], "any", false, false, false, 796)) && $tmp 
         ";
             $context['_iterated'] = true;
         }
-        // line 840
+        // line 776
         if (!$context['_iterated']) {
-            // line 841
+            // line 777
             yield "        <div class=\"col-12\">
             <div class=\"card shadow\">
                 <div class=\"card-body text-center py-4 py-md-5\">
                     <i class=\"fas fa-utensils fa-3x fa-md-4 text-muted mb-3\"></i>
                     <h4 class=\"text-muted fs-5 fs-md-4\">Aucune catégorie de plats trouvée</h4>
                     <a href=\"";
-            // line 846
+            // line 782
             yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_category_recipe_index");
-            yield "\" class=\"btn btn-outline-primary btn-sm\">
+            yield "\" class=\"btn btn-outline-primary btn-sm mt-2\">
                         <i class=\"fas fa-undo me-1\"></i> Réinitialiser
                     </a>
                 </div>
@@ -1206,54 +1141,50 @@ $context["category"], "isActive", [], "any", false, false, false, 796)) && $tmp 
         $_parent = $context['_parent'];
         unset($context['_seq'], $context['_key'], $context['category'], $context['_parent'], $context['_iterated']);
         $context = array_intersect_key($context, $_parent) + $_parent;
-        // line 853
+        // line 789
         yield "    </div>
 
-    <!-- ========== PAGINATION ========== -->
+    <!-- Pagination -->
     ";
-        // line 856
+        // line 792
         if ((($context["totalPages"] ?? null) > 1)) {
-            // line 857
-            yield "    <div class=\"row mt-3 mt-md-4\">
-        <div class=\"col-12\">
-            <nav aria-label=\"Pagination\">
-                <ul class=\"pagination pagination-sm justify-content-center flex-wrap\">
-                    ";
-            // line 861
+            // line 793
+            yield "    <nav aria-label=\"Pagination\" class=\"mt-3 mt-md-4\">
+        <ul class=\"pagination pagination-sm justify-content-center flex-wrap\">
+            ";
+            // line 795
             $context['_parent'] = $context;
             $context['_seq'] = CoreExtension::ensureTraversable(range(1, ($context["totalPages"] ?? null)));
             foreach ($context['_seq'] as $context["_key"] => $context["i"]) {
-                // line 862
-                yield "                        <li class=\"page-item ";
+                // line 796
+                yield "                <li class=\"page-item ";
                 yield ((($context["i"] == ($context["currentPage"] ?? null))) ? ("active") : (""));
                 yield "\">
-                            <a class=\"page-link\" href=\"";
-                // line 863
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_category_recipe_index", Twig\Extension\CoreExtension::merge(CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, ($context["app"] ?? null), "request", [], "any", false, false, false, 863), "query", [], "any", false, false, false, 863), "all", [], "any", false, false, false, 863), ["page" => $context["i"]])), "html", null, true);
+                    <a class=\"page-link\" href=\"";
+                // line 797
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_category_recipe_index", Twig\Extension\CoreExtension::merge(CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, ($context["app"] ?? null), "request", [], "any", false, false, false, 797), "query", [], "any", false, false, false, 797), "all", [], "any", false, false, false, 797), ["page" => $context["i"]])), "html", null, true);
                 yield "\">";
                 yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($context["i"], "html", null, true);
                 yield "</a>
-                        </li>
-                    ";
+                </li>
+            ";
             }
             $_parent = $context['_parent'];
             unset($context['_seq'], $context['_key'], $context['i'], $context['_parent']);
             $context = array_intersect_key($context, $_parent) + $_parent;
-            // line 866
-            yield "                </ul>
-            </nav>
-        </div>
-    </div>
+            // line 800
+            yield "        </ul>
+    </nav>
     ";
         }
-        // line 871
+        // line 803
         yield "</div>
 
 ";
-        // line 874
+        // line 806
         yield "
 ";
-        // line 876
+        // line 808
         yield "<div class=\"modal fade\" id=\"quotaReachedModal\" tabindex=\"-1\" aria-hidden=\"true\">
     <div class=\"modal-dialog modal-dialog-centered modal-sm\">
         <div class=\"modal-content\">
@@ -1266,14 +1197,14 @@ $context["category"], "isActive", [], "any", false, false, false, 796)) && $tmp 
             <div class=\"modal-body text-center py-3 py-md-4\">
                 <i class=\"fas fa-ban fa-3x text-warning mb-3\"></i>
                 <h5 class=\"fs-6\">Limite de ";
-        // line 887
+        // line 819
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["quota"] ?? null), "html", null, true);
         yield " catégories atteinte</h5>
                 <p class=\"text-muted small\">Pour ajouter de nouvelles catégories, passez à un plan supérieur.</p>
             </div>
             <div class=\"modal-footer justify-content-center flex-wrap py-2 py-md-3\">
                 <a href=\"";
-        // line 891
+        // line 823
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_subscription_plans");
         yield "\" class=\"btn btn-warning btn-sm px-3 w-100 w-sm-auto\">
                     <i class=\"fas fa-arrow-up me-2\"></i> Voir les offres
@@ -1287,7 +1218,7 @@ $context["category"], "isActive", [], "any", false, false, false, 796)) && $tmp 
 </div>
 
 ";
-        // line 903
+        // line 835
         yield "<div class=\"modal fade\" id=\"toggleCategoryModal\" tabindex=\"-1\" aria-hidden=\"true\">
     <div class=\"modal-dialog modal-dialog-centered modal-sm\">
         <div class=\"modal-content\">
@@ -1315,7 +1246,7 @@ $context["category"], "isActive", [], "any", false, false, false, 796)) && $tmp 
 </div>
 
 ";
-        // line 930
+        // line 862
         yield "<div class=\"modal fade\" id=\"deleteCategoryModal\" tabindex=\"-1\" aria-hidden=\"true\">
     <div class=\"modal-dialog modal-dialog-centered modal-sm\">
         <div class=\"modal-content\">
@@ -1342,57 +1273,57 @@ $context["category"], "isActive", [], "any", false, false, false, 796)) && $tmp 
         yield from [];
     }
 
-    // line 954
+    // line 886
     /**
      * @return iterable<null|scalar|\Stringable>
      */
     public function block_javascripts(array $context, array $blocks = []): iterable
     {
         $macros = $this->macros;
-        // line 955
+        // line 887
         yield from $this->yieldParentBlock("javascripts", $context, $blocks);
         yield "
 <script src=\"https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js\"></script>
 <script src=\"https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/i18n/fr.js\"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // ========== Initialisation Select2 pour la promotion ==========
-    if (document.getElementById('promotion')) {
-        \$('#promotion').select2({
+    // Select2 promotion
+    const promotionEl = document.getElementById('promotion');
+    if (promotionEl && typeof \$ !== 'undefined') {
+        \$(promotionEl).select2({
             theme: 'bootstrap-5',
             language: 'fr',
             placeholder: '🎯 Sélectionnez une promotion',
             allowClear: true,
             width: '100%',
             dropdownAutoWidth: true,
-            dropdownParent: \$('#promotion').parent()
+            dropdownParent: \$(promotionEl).parent()
         });
     }
 
-    // ========== 1. Gestion du bouton \"Nouvelle Catégorie\" ==========
+    // Bouton Nouvelle
     const newCategoryBtn = document.getElementById('newCategoryBtn');
     if (newCategoryBtn) {
         newCategoryBtn.addEventListener('click', function(e) {
             e.preventDefault();
             ";
-        // line 978
+        // line 911
         if ((($tmp = ($context["quotaReached"] ?? null)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-            // line 979
-            yield "                const quotaModal = new bootstrap.Modal(document.getElementById('quotaReachedModal'));
-                quotaModal.show();
+            // line 912
+            yield "                new bootstrap.Modal(document.getElementById('quotaReachedModal')).show();
             ";
         } else {
-            // line 982
+            // line 914
             yield "                window.location.href = \"";
             yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_admin_category_recipe_new");
             yield "\";
             ";
         }
-        // line 984
+        // line 916
         yield "        });
     }
 
-    // ========== 2. Modale pour toggle ==========
+    // Modale toggle
     const toggleModal = new bootstrap.Modal(document.getElementById('toggleCategoryModal'));
     const toggleForm = document.getElementById('toggleCategoryForm');
     const toggleToken = document.getElementById('toggleCategoryToken');
@@ -1412,7 +1343,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // ========== 3. Gestion de la suppression ==========
+    // Modale suppression
     const deleteModal = new bootstrap.Modal(document.getElementById('deleteCategoryModal'));
     const deleteForm = document.getElementById('deleteCategoryForm');
     const deleteToken = document.getElementById('deleteCategoryToken');
@@ -1447,7 +1378,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                     <div class=\"input-group mt-2\">
                         <span class=\"input-group-text\"><i class=\"fas fa-tag\"></i></span>
-                        <input type=\"text\" id=\"deleteConfirmName\" class=\"form-control form-control-sm\" placeholder=\"Saisissez le nom de la catégorie\">
+                        <input type=\"text\" id=\"deleteConfirmName\" class=\"form-control form-control-sm\" placeholder=\"Saisissez le nom\">
                     </div>
                 `;
                 deleteConfirmBtn.disabled = true;
@@ -1470,7 +1401,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Nettoyer le modal à la fermeture
     deleteModal._element.addEventListener('hidden.bs.modal', function() {
         deleteConfirmBtn.disabled = false;
         deleteModalContent.innerHTML = '';
@@ -1502,7 +1432,7 @@ document.addEventListener('DOMContentLoaded', function() {
      */
     public function getDebugInfo(): array
     {
-        return array (  1392 => 984,  1386 => 982,  1381 => 979,  1379 => 978,  1353 => 955,  1346 => 954,  1319 => 930,  1291 => 903,  1277 => 891,  1270 => 887,  1257 => 876,  1254 => 874,  1250 => 871,  1243 => 866,  1232 => 863,  1227 => 862,  1223 => 861,  1217 => 857,  1215 => 856,  1210 => 853,  1197 => 846,  1190 => 841,  1188 => 840,  1175 => 832,  1168 => 828,  1158 => 821,  1150 => 816,  1142 => 810,  1136 => 806,  1133 => 805,  1127 => 801,  1121 => 797,  1119 => 796,  1114 => 793,  1112 => 792,  1104 => 787,  1098 => 784,  1089 => 777,  1082 => 773,  1078 => 772,  1074 => 771,  1070 => 770,  1066 => 769,  1063 => 768,  1061 => 767,  1056 => 764,  1050 => 760,  1044 => 757,  1040 => 756,  1036 => 755,  1032 => 754,  1028 => 753,  1024 => 752,  1020 => 750,  1018 => 749,  1010 => 744,  1002 => 739,  993 => 732,  987 => 730,  985 => 729,  981 => 728,  977 => 727,  969 => 721,  963 => 717,  957 => 714,  952 => 713,  950 => 712,  944 => 709,  941 => 708,  936 => 707,  931 => 704,  925 => 701,  921 => 699,  918 => 698,  910 => 691,  903 => 689,  897 => 687,  895 => 686,  890 => 685,  888 => 684,  884 => 683,  877 => 682,  873 => 681,  860 => 671,  856 => 670,  852 => 669,  840 => 660,  836 => 659,  832 => 658,  820 => 649,  816 => 648,  812 => 647,  799 => 637,  780 => 621,  757 => 601,  750 => 596,  740 => 588,  733 => 583,  723 => 575,  716 => 570,  703 => 559,  689 => 548,  675 => 537,  661 => 526,  643 => 510,  633 => 506,  630 => 505,  626 => 504,  623 => 503,  613 => 499,  610 => 498,  605 => 497,  602 => 495,  592 => 488,  587 => 486,  581 => 482,  578 => 481,  570 => 474,  567 => 472,  559 => 467,  548 => 458,  545 => 457,  538 => 451,  534 => 449,  532 => 448,  526 => 447,  522 => 446,  498 => 424,  491 => 423,  72 => 8,  65 => 7,  54 => 5,  43 => 3,);
+        return array (  1323 => 916,  1317 => 914,  1313 => 912,  1311 => 911,  1284 => 887,  1277 => 886,  1250 => 862,  1222 => 835,  1208 => 823,  1201 => 819,  1188 => 808,  1185 => 806,  1181 => 803,  1176 => 800,  1165 => 797,  1160 => 796,  1156 => 795,  1152 => 793,  1150 => 792,  1145 => 789,  1132 => 782,  1125 => 777,  1123 => 776,  1109 => 767,  1101 => 762,  1091 => 755,  1082 => 749,  1073 => 742,  1067 => 738,  1064 => 737,  1058 => 733,  1052 => 729,  1050 => 728,  1045 => 725,  1043 => 724,  1035 => 719,  1029 => 716,  1020 => 709,  1013 => 705,  1009 => 704,  1005 => 703,  1001 => 702,  997 => 701,  993 => 699,  991 => 698,  989 => 697,  984 => 694,  978 => 690,  972 => 687,  968 => 686,  964 => 685,  960 => 684,  956 => 683,  952 => 682,  948 => 680,  946 => 679,  938 => 674,  930 => 669,  921 => 662,  915 => 659,  912 => 658,  910 => 657,  906 => 656,  902 => 655,  894 => 649,  888 => 645,  882 => 642,  877 => 641,  875 => 640,  869 => 637,  866 => 636,  861 => 635,  854 => 630,  848 => 627,  844 => 625,  841 => 624,  833 => 617,  826 => 615,  820 => 613,  818 => 612,  813 => 611,  811 => 610,  807 => 609,  800 => 608,  796 => 607,  783 => 597,  779 => 596,  775 => 595,  763 => 586,  759 => 585,  755 => 584,  743 => 575,  739 => 574,  735 => 573,  723 => 564,  704 => 548,  701 => 547,  679 => 527,  665 => 516,  651 => 505,  635 => 492,  621 => 481,  607 => 470,  593 => 459,  573 => 441,  563 => 437,  560 => 436,  555 => 435,  545 => 431,  542 => 430,  537 => 429,  534 => 427,  524 => 420,  519 => 418,  513 => 414,  510 => 413,  501 => 405,  498 => 403,  490 => 398,  479 => 389,  476 => 388,  469 => 382,  465 => 380,  463 => 379,  457 => 378,  453 => 377,  426 => 352,  419 => 351,  72 => 8,  65 => 7,  54 => 5,  43 => 3,);
     }
 
     public function getSourceContext(): Source

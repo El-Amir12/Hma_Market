@@ -322,3 +322,16 @@ public/uploads/exports/analyses/
 
 
 
+
+
+
+
+mysql --comments -u '2TM9SgVBp1WzJQA.root' -h gateway01.eu-central-1.prod.aws.tidbcloud.com -P 4000 -D 'sys' --ssl-mode=VERIFY_IDENTITY --ssl-ca=<CA_PATH> -p'vG6IHJgS2pURzqm5'
+
+gateway01.eu-central-1.prod.aws.tidbcloud.com
+4000
+2TM9SgVBp1WzJQA.root
+vG6IHJgS2pURzqm5
+test
+Your current IP address (137.255.117.5) is allowed to connect
+

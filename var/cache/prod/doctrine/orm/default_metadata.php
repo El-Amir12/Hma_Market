@@ -1669,7 +1669,16 @@ return [[
                 2,
             ],
             'options' => [
-                12 => [
+                8 => [
+                    'default' => 0,
+                ],
+                [
+                    'default' => 0,
+                ],
+                11 => [
+                    'default' => false,
+                ],
+                [
                     'default' => true,
                 ],
                 15 => [
@@ -4004,6 +4013,16 @@ return [[
             'table' => [
                 [
                     'name' => 'subscription',
+                ],
+            ],
+            'lifecycleCallbacks' => [
+                [
+                    'prePersist' => [
+                        'onPrePersist',
+                    ],
+                    'preUpdate' => [
+                        'onPreUpdate',
+                    ],
                 ],
             ],
             'associationMappings' => [
