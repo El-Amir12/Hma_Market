@@ -91,6 +91,9 @@ git commit -m "Ignorer les logs"
 git push origin hma-market-saas --force
 
 
+# Important pour la mise en ligne du projet pour généré le fichier .htaccess dans public/
+cd ~/htdocs
+composer require symfony/apache-pack
 
 
 
