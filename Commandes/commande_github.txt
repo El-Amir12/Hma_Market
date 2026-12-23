@@ -95,9 +95,7 @@ git push origin hma-market-saas --force
 cd ~/htdocs
 composer require symfony/apache-pack
 
-# Mon token Github 
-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
-
+ 
 
 
 
