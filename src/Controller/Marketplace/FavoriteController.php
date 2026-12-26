@@ -28,7 +28,7 @@ class FavoriteController extends AbstractController
     {
         /** @var Customer|null $customer */
         $customer = $this->getUser();
-        
+
         if (!$customer) {
             return $this->redirectToRoute('marketplace_login');
         }
@@ -45,21 +45,33 @@ class FavoriteController extends AbstractController
     {
         /** @var Customer|null $customer */
         $customer = $this->getUser();
-        
+
         if (!$customer) {
-            return $this->json(['success' => false, 'error' => 'Non authentifié'], 401);
+            return $this->json([
+                'success' => false,
+                'error' => 'Non authentifié'
+            ], 401);
         }
 
         $data = json_decode($request->getContent(), true);
         $productId = $data['productId'] ?? null;
 
-        if (!$productId) {
-            return $this->json(['success' => false, 'error' => 'Produit non spécifié']);
+        // ✅ Cast en entier + validation
+        $productId = is_numeric($productId) ? (int) $productId : null;
+
+        if (!$productId || $productId <= 0) {
+            return $this->json([
+                'success' => false,
+                'error' => 'Produit non spécifié'
+            ], 400);
         }
 
         $product = $this->productRepository->find($productId);
         if (!$product) {
-            return $this->json(['success' => false, 'error' => 'Produit non trouvé']);
+            return $this->json([
+                'success' => false,
+                'error' => 'Produit non trouvé'
+            ], 404);
         }
 
         // Vérifier si déjà en favori
@@ -68,31 +80,55 @@ class FavoriteController extends AbstractController
             'product' => $product
         ]);
 
-        if ($existingFavorite) {
-            // Supprimer des favoris
-            $this->entityManager->remove($existingFavorite);
-            $this->entityManager->flush();
-            
+        try {
+            if ($existingFavorite) {
+                $this->entityManager->remove($existingFavorite);
+                $this->entityManager->flush();
+
+                $isFavorite = false;
+                $message = 'Retiré des favoris';
+            } else {
+                $favorite = new Favorite();
+                $favorite->setCustomer($customer);
+                $favorite->setProduct($product);
+                $favorite->setCreatedAt(new \DateTimeImmutable());
+
+                $this->entityManager->persist($favorite);
+                $this->entityManager->flush();
+
+                $isFavorite = true;
+                $message = 'Ajouté aux favoris';
+            }
+
+            // ✅ Recalculer le compteur après modification
+            $count = $this->favoriteRepository->countByCustomer($customer);
+
             return $this->json([
                 'success' => true,
-                'isFavorite' => false,
-                'message' => 'Retiré des favoris'
+                'isFavorite' => $isFavorite,
+                'message' => $message,
+                'count' => $count,
+                'productId' => $productId,
             ]);
-        } else {
-            // Ajouter aux favoris
-            $favorite = new Favorite();
-            $favorite->setCustomer($customer);
-            $favorite->setProduct($product);
-            $favorite->setCreatedAt(new \DateTimeImmutable());
-            
-            $this->entityManager->persist($favorite);
-            $this->entityManager->flush();
-            
+
+        } catch (\Throwable $e) {
+            // ✅ Gérer l'erreur de contrainte unique (double clic rapide)
+            if (str_contains($e->getMessage(), 'unique_favorite') || str_contains($e->getMessage(), 'Duplicate entry')) {
+                // L'ajout a déjà été fait par une autre requête → retourner l'état actuel
+                $count = $this->favoriteRepository->countByCustomer($customer);
+                return $this->json([
+                    'success' => true,
+                    'isFavorite' => true,
+                    'message' => 'Déjà en favoris',
+                    'count' => $count,
+                    'productId' => $productId,
+                ]);
+            }
+
             return $this->json([
-                'success' => true,
-                'isFavorite' => true,
-                'message' => 'Ajouté aux favoris'
-            ]);
+                'success' => false,
+                'error' => 'Erreur serveur'
+            ], 500);
         }
     }
 
@@ -101,7 +137,7 @@ class FavoriteController extends AbstractController
     {
         /** @var Customer|null $customer */
         $customer = $this->getUser();
-        
+
         if (!$customer) {
             return $this->json(['isFavorite' => false]);
         }
@@ -124,7 +160,7 @@ class FavoriteController extends AbstractController
     {
         /** @var Customer|null $customer */
         $customer = $this->getUser();
-        
+
         if (!$customer) {
             return $this->json(['count' => 0]);
         }

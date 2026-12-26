@@ -15,6 +15,7 @@ use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 use Psr\Log\LoggerInterface;
 
@@ -22,7 +23,9 @@ use Psr\Log\LoggerInterface;
 class AuthController extends AbstractController
 {
     public function __construct(
-        private LoggerInterface $logger
+        private LoggerInterface $logger,
+        private string $fromEmail,
+        private string $fromName
     ) {}
 
     #[Route('/login', name: 'marketplace_login')]
@@ -230,24 +233,48 @@ class AuthController extends AbstractController
         }
     }
 
+    /**
+     * ✅ Envoie l'email de vérification avec l'adresse d'expéditeur configurée
+     *    (injectée via services.yaml bind : $fromEmail = %mailer_from_email%)
+     */
     private function sendVerificationEmail(Customer $customer, string $token, MailerInterface $mailer): void
     {
         $verificationUrl = $this->generateUrl(
             'marketplace_verify_email', 
             ['token' => $token], 
-            \Symfony\Component\Routing\Generator\UrlGeneratorInterface::ABSOLUTE_URL
+            UrlGeneratorInterface::ABSOLUTE_URL
         );
 
-        $email = (new TemplatedEmail())
-            ->from(new Address('no-reply@hmamarket.com', 'HMA Market'))
-            ->to($customer->getEmail())
-            ->subject('Vérifiez votre compte - HMA Market')
-            ->htmlTemplate('emails/customer/verification.html.twig')
-            ->context([
-                'customer' => $customer,
-                'verificationUrl' => $verificationUrl,
+        try {
+            $email = (new TemplatedEmail())
+                ->from(new Address($this->fromEmail, $this->fromName))
+                ->to(new Address($customer->getEmail(), $customer->getFullName() ?? $customer->getEmail()))
+                ->subject('Vérifiez votre compte - HMA Market')
+                ->htmlTemplate('emails/customer/verification.html.twig')
+                ->context([
+                    'customer' => $customer,
+                    'verificationUrl' => $verificationUrl,
+                ]);
+
+            $mailer->send($email);
+
+            $this->logger->info('✅ Email de vérification envoyé', [
+                'to' => $customer->getEmail(),
+                'from' => $this->fromEmail,
+            ]);
+        } catch (\Throwable $e) {
+            $this->logger->error('❌ Échec envoi email de vérification: ' . $e->getMessage(), [
+                'to' => $customer->getEmail(),
+                'from' => $this->fromEmail,
+                'trace' => $e->getTraceAsString(),
             ]);
 
-        $mailer->send($email);
+            // On ne relance pas l'exception pour ne pas bloquer l'inscription,
+            // mais on informe l'utilisateur qu'il devra demander un renvoi.
+            $this->addFlash('warning', 
+                'Votre compte a été créé mais l\'email de vérification n\'a pas pu être envoyé. ' 
+                . 'Utilisez le lien "Renvoyer l\'email de vérification" sur la page de connexion.'
+            );
+        }
     }
 }

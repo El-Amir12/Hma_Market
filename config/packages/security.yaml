@@ -144,9 +144,10 @@ security:
         - { path: ^/marketplace/orders, roles: ROLE_CUSTOMER }
         - { path: ^/marketplace/order/, roles: ROLE_CUSTOMER }
         - { path: ^/marketplace/profile, roles: ROLE_CUSTOMER }
-        - { path: ^/marketplace/favorites, roles: ROLE_CUSTOMER }
-        - { path: ^/marketplace/favorites/toggle, roles: ROLE_CUSTOMER }
+        - { path: ^/marketplace/favorites$, roles: ROLE_CUSTOMER }
         - { path: ^/marketplace/favorites/count, roles: ROLE_CUSTOMER }
+        - { path: ^/marketplace/favorite/toggle, roles: ROLE_CUSTOMER }
+        - { path: ^/marketplace/favorite/check/, roles: ROLE_CUSTOMER }
         - { path: ^/marketplace/payment, roles: ROLE_CUSTOMER }
         - { path: ^/marketplace/account, roles: ROLE_CUSTOMER }
 

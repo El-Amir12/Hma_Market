@@ -134,8 +134,10 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
 
     .mode-tab i { margin-right: 0.5rem; }
 
-    /* Select2 Styles */
-    .select2-container { display: block !important; width: 100% !important; z-index: 1050 !important; }
+    /* ============================================================ */
+    /* SELECT2 STYLES                                                */
+    /* ============================================================ */
+    .select2-container { display: block !important; width: 100% !important; max-width: 100% !important; z-index: 1050 !important; }
     .select2-container--default .select2-selection--single {
         display: block !important;
         height: 48px !important;
@@ -213,13 +215,18 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         color: var(--primary-color) !important;
     }
 
-    /* Filters */
+    /* ============================================================ */
+    /* FILTRES — SOURCE UNIQUE DE VÉRITÉ                             */
+    /* ============================================================ */
     .filters-container {
         background: white;
         border-radius: 16px;
         padding: 1.5rem;
         border: 1px solid var(--gray-200);
         box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
     }
 
     .filters-container .filter-group {
@@ -227,9 +234,14 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         flex-wrap: wrap;
         gap: 1rem;
         align-items: flex-end;
+        width: 100%;
     }
 
-    .filters-container .filter-item { flex: 1; min-width: 180px; }
+    .filters-container .filter-item {
+        flex: 1 1 180px;
+        min-width: 0;
+        max-width: 100%;
+    }
 
     .filter-item label {
         font-weight: 600;
@@ -249,6 +261,9 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         height: 48px;
         transition: all 0.3s ease;
         background-color: white;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
     }
 
     .filter-item .form-control:focus,
@@ -258,11 +273,33 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         outline: none;
     }
 
-    .filter-actions {
+    .filter-item .form-control::placeholder {
+        color: #94a3b8;
+        font-size: 0.9rem;
+    }
+
+    /* ✅ Boutons placés en bas, séparés visuellement des filtres */
+    .filters-container > .filter-actions {
         display: flex;
         gap: 0.75rem;
         align-items: center;
         flex-wrap: wrap;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--gray-200);
+        width: 100%;
+    }
+
+    /* ✅ Actions du formulaire produit — séparées visuellement */
+    .product-filters-container .product-filter-actions {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--gray-200);
+        width: 100%;
     }
 
     .filter-actions .btn {
@@ -275,6 +312,7 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         align-items: center;
         gap: 0.5rem;
         justify-content: center;
+        white-space: nowrap;
     }
 
     .filter-actions .btn-primary {
@@ -307,11 +345,25 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         margin-top: 1rem;
         padding-top: 1rem;
         border-top: 1px solid var(--gray-200);
+        width: 100%;
     }
 
     .pharmacy-select-container.visible { display: block; }
 
-    /* Empty State */
+    .pharmacy-select-container .filter-group {
+        margin-top: 0;
+        width: 100%;
+    }
+
+    .pharmacy-select-container .filter-item {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+    }
+
+    /* ============================================================ */
+    /* EMPTY STATE                                                   */
+    /* ============================================================ */
     .empty-state {
         text-align: center;
         padding: 4rem 2rem;
@@ -324,7 +376,9 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
     .empty-state h4 { color: var(--dark-color); font-weight: 700; }
     .empty-state .text-muted { color: var(--gray-500); }
 
-    /* Guard Badge */
+    /* ============================================================ */
+    /* GUARD BADGE                                                   */
+    /* ============================================================ */
     .guard-badge {
         background: #dcfce7;
         color: #16a34a;
@@ -337,9 +391,7 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         gap: 0.3rem;
     }
 
-    .guard-badge.active {
-        animation: pulse-guard 2s infinite;
-    }
+    .guard-badge.active { animation: pulse-guard 2s infinite; }
 
     .guard-badge.inactive {
         background: #fee2e2;
@@ -351,7 +403,9 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         50% { opacity: 0.7; transform: scale(0.98); }
     }
 
-    /* Pharmacy Grid */
+    /* ============================================================ */
+    /* PHARMACY GRID                                                 */
+    /* ============================================================ */
     .pharmacy-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -453,7 +507,9 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
 
     .section-title i { color: var(--success-color); }
 
-    /* Pagination */
+    /* ============================================================ */
+    /* PAGINATION                                                    */
+    /* ============================================================ */
     .pagination-container {
         display: flex;
         justify-content: center;
@@ -503,7 +559,9 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         padding: 0 0.5rem;
     }
 
-    /* Pharmacy Detail */
+    /* ============================================================ */
+    /* PHARMACY DETAIL                                               */
+    /* ============================================================ */
     .pharmacy-selected-info {
         background: var(--primary-light);
         border-radius: 12px;
@@ -524,7 +582,9 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
 
     .pharmacy-selected-info .pharmacy-name i { color: var(--primary-color); }
 
-    /* Product Filters */
+    /* ============================================================ */
+    /* PRODUCT FILTERS                                               */
+    /* ============================================================ */
     .product-filters-container {
         background: white;
         border-radius: 16px;
@@ -541,7 +601,10 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         align-items: flex-end;
     }
 
-    .product-filters-container .filter-item { flex: 1; min-width: 180px; }
+    .product-filters-container .filter-item {
+        flex: 1 1 180px;
+        min-width: 0;
+    }
 
     .product-filters-container .filter-item label {
         font-weight: 600;
@@ -561,6 +624,8 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         height: 48px;
         transition: all 0.3s ease;
         background-color: white;
+        width: 100%;
+        box-sizing: border-box;
     }
 
     .prescription-check {
@@ -607,15 +672,8 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         gap: 0.5rem;
     }
 
-    .product-status.in-stock {
-        background: #dcfce7;
-        color: #16a34a;
-    }
-
-    .product-status.out-of-stock {
-        background: #fee2e2;
-        color: #dc2626;
-    }
+    .product-status.in-stock { background: #dcfce7; color: #16a34a; }
+    .product-status.out-of-stock { background: #fee2e2; color: #dc2626; }
 
     .prescription-badge {
         font-size: 0.85rem;
@@ -687,13 +745,16 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
     }
 
     /* ============================================================ */
-    /* ✅ RESPONSIVE - CORRECTIONS POUR MOBILE                       */
+    /* RESPONSIVE — TABLETTE (≤ 992px)                               */
     /* ============================================================ */
     @media (max-width: 992px) {
         .page-header { padding: 1.5rem; }
         .page-header h1 { font-size: 1.8rem; }
     }
 
+    /* ============================================================ */
+    /* RESPONSIVE — MOBILE (≤ 768px)                                 */
+    /* ============================================================ */
     @media (max-width: 768px) {
         .page-header { padding: 1.25rem; }
         .page-header h1 { font-size: 1.5rem; }
@@ -706,7 +767,7 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
             width: 100%;
         }
 
-        /* ✅ FILTRES - Centrage et alignement sur mobile */
+        /* ✅ FILTRES — empilement vertical complet */
         .filters-container { padding: 1rem; }
         
         .filters-container .filter-group {
@@ -716,8 +777,10 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         }
 
         .filters-container .filter-item {
-            min-width: 100%;
+            flex: 1 1 auto;
+            min-width: 0;
             width: 100%;
+            max-width: 100%;
         }
 
         .filters-container .filter-item label {
@@ -733,24 +796,30 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
             width: 100%;
         }
 
-        /* ✅ SELECT2 sur mobile */
+        /* ✅ Select2 sur mobile */
+        .select2-container { width: 100% !important; max-width: 100% !important; }
         .select2-container--default .select2-selection--single {
             height: 44px !important;
         }
         .select2-container--default .select2-selection--single .select2-selection__rendered {
             line-height: 40px !important;
             font-size: 0.9rem !important;
+            padding-left: 0.75rem !important;
+            padding-right: 2rem !important;
         }
         .select2-container--default .select2-selection--single .select2-selection__arrow {
             height: 40px !important;
+            width: 2rem !important;
         }
 
-        /* ✅ BOUTONS - Centrage et pleine largeur */
-        .filter-actions {
+        /* ✅ Boutons full-width empilés en bas */
+        .filters-container > .filter-actions {
             flex-direction: column;
             width: 100%;
             gap: 0.5rem;
-            margin-top: 0.5rem;
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            align-items: stretch;
         }
 
         .filter-actions .btn {
@@ -761,7 +830,7 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
             padding: 0.5rem 1rem;
         }
 
-        /* ✅ SELECTEUR PHARMACIE */
+        /* ✅ Sélecteur pharmacie */
         .pharmacy-select-container {
             margin-top: 0.75rem;
             padding-top: 0.75rem;
@@ -770,9 +839,17 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         .pharmacy-select-container .filter-group {
             flex-direction: column;
             gap: 0.75rem;
+            width: 100%;
         }
 
-        /* ✅ GRILLE PHARMACIES */
+        .pharmacy-select-container .filter-item {
+            flex: 1 1 auto;
+            min-width: 0;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* ✅ Grille pharmacies : 1 colonne */
         .pharmacy-grid { 
             grid-template-columns: 1fr;
             gap: 1rem;
@@ -791,21 +868,22 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
             justify-content: center;
         }
 
-        /* ✅ PAGINATION */
         .pagination-container .page-link { 
             padding: 0.4rem 0.8rem; 
             font-size: 0.85rem;
             min-width: 35px;
         }
 
-        /* ✅ PRODUCT FILTERS */
+        /* ✅ Filtres produits */
         .product-filters-container { padding: 1rem; }
         .product-filters-container .filter-group {
             flex-direction: column;
             gap: 0.75rem;
+            align-items: stretch;
         }
         .product-filters-container .filter-item {
-            min-width: 100%;
+            flex: 1 1 auto;
+            min-width: 0;
             width: 100%;
         }
         .product-filters-container .filter-item .form-select,
@@ -814,6 +892,19 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
             font-size: 0.9rem;
             padding: 0.5rem 0.75rem;
             width: 100%;
+        }
+
+        .product-filters-container .product-filter-actions {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+        }
+        .product-filters-container .product-filter-actions .btn {
+            width: 100%;
+            justify-content: center;
+            height: 44px;
         }
 
         .prescription-check {
@@ -827,7 +918,6 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
             height: 18px;
         }
 
-        /* ✅ PHARMACY SELECTED INFO */
         .pharmacy-selected-info { 
             flex-direction: column; 
             align-items: flex-start;
@@ -844,11 +934,9 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
             justify-content: center;
         }
 
-        /* ✅ PRODUCT SELECT */
         .product-select-container { padding: 1rem; }
         .product-select-container .form-label { font-size: 0.9rem; }
 
-        /* ✅ ACTIVE FILTERS */
         .active-filters {
             gap: 0.3rem;
             margin-top: 0.75rem;
@@ -859,16 +947,17 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
             padding: 0.15rem 0.6rem;
         }
 
-        /* ✅ EMPTY STATE */
         .empty-state { padding: 2rem 1rem; }
         .empty-state i { font-size: 3rem; }
         .empty-state h4 { font-size: 1.2rem; }
 
-        /* ✅ SECTION TITLE */
         .section-title { font-size: 1rem; }
         .section-title .badge-count { font-size: 0.75rem; }
     }
 
+    /* ============================================================ */
+    /* RESPONSIVE — PETIT MOBILE (≤ 480px)                           */
+    /* ============================================================ */
     @media (max-width: 480px) {
         .page-header { padding: 1rem; }
         .page-header h1 { font-size: 1.2rem; }
@@ -885,6 +974,20 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
             height: 40px;
             font-size: 0.85rem;
             padding: 0.4rem 0.6rem;
+        }
+
+        .select2-container--default .select2-selection--single {
+            height: 40px !important;
+        }
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 36px !important;
+            font-size: 0.85rem !important;
+            padding-left: 0.6rem !important;
+            padding-right: 1.8rem !important;
+        }
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 36px !important;
+            width: 1.8rem !important;
         }
 
         .filter-actions .btn {
@@ -918,34 +1021,34 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
         yield from [];
     }
 
-    // line 853
+    // line 956
     /**
      * @return iterable<null|scalar|\Stringable>
      */
     public function block_body(array $context, array $blocks = []): iterable
     {
         $macros = $this->macros;
-        // line 854
+        // line 957
         yield "<div class=\"page-header\">
     <div class=\"row align-items-center\">
         <div class=\"col-md-8\">
             <h1><i class=\"fas fa-";
-        // line 857
+        // line 960
         yield (((($context["mode"] ?? null) == "pharmacy")) ? ("shield-alt") : ("box"));
         yield " me-3\"></i>
                 ";
-        // line 858
+        // line 961
         yield (((($context["mode"] ?? null) == "pharmacy")) ? ("Pharmacies de garde") : ("Rechercher un produit"));
         yield "
             </h1>
             <p>";
-        // line 860
+        // line 963
         yield (((($context["mode"] ?? null) == "pharmacy")) ? ("Trouvez une pharmacie de garde près de chez vous.") : ("Recherchez un produit dans une pharmacie de garde."));
         yield "</p>
         </div>
         <div class=\"col-md-4 text-end d-none d-md-block\">
             <i class=\"fas fa-";
-        // line 863
+        // line 966
         yield (((($context["mode"] ?? null) == "pharmacy")) ? ("clock") : ("search-location"));
         yield "\" style=\"font-size: 3.5rem; opacity: 0.3;\"></i>
         </div>
@@ -954,22 +1057,22 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
 
 <div class=\"mode-tabs\">
     <a href=\"";
-        // line 869
+        // line 972
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy"]);
         yield "\" 
        class=\"mode-tab ";
-        // line 870
+        // line 973
         yield (((($context["mode"] ?? null) == "pharmacy")) ? ("active") : (""));
         yield "\" 
        data-mode=\"pharmacy\">
         <i class=\"fas fa-shield-alt\"></i> Pharmacies de garde
     </a>
     <a href=\"";
-        // line 874
+        // line 977
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product"]);
         yield "\" 
        class=\"mode-tab ";
-        // line 875
+        // line 978
         yield (((($context["mode"] ?? null) == "product")) ? ("active") : (""));
         yield "\" 
        data-mode=\"product\">
@@ -978,162 +1081,51 @@ class __TwigTemplate_1834b420bacd96a77125f70e94c66b31 extends Template
 </div>
 
 ";
-        // line 884
-        yield "<div class=\"filters-container\">
-    <form method=\"get\" id=\"filterForm\" class=\"filter-group\">
-        <input type=\"hidden\" name=\"mode\" value=\"";
-        // line 886
-        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["mode"] ?? null), "html", null, true);
-        yield "\">
-        
-        <div class=\"filter-item\">
-            <label for=\"countrySelect\">
-                <i class=\"fas fa-globe text-primary me-1\"></i> Pays
-            </label>
-            <select id=\"countrySelect\" class=\"form-select\">
-                <option value=\"\">-- Sélectionnez un pays --</option>
-            </select>
-        </div>
-        
-        <div class=\"filter-item\">
-            <label for=\"citySelect\">
-                <i class=\"fas fa-city text-primary me-1\"></i> Ville
-            </label>
-            <select id=\"citySelect\" class=\"form-select\" disabled>
-                <option value=\"\">-- Sélectionnez une ville --</option>
-            </select>
-        </div>
-
-        ";
-        // line 907
-        yield "        ";
-        if ((($context["mode"] ?? null) == "pharmacy")) {
-            // line 908
-            yield "        <div class=\"filter-item\">
-            <label for=\"searchPharmacyInput\">
-                <i class=\"fas fa-search text-primary me-1\"></i> Rechercher
-            </label>
-            <input type=\"text\" id=\"searchPharmacyInput\" class=\"form-control\" 
-                   placeholder=\"Nom de la pharmacie...\" 
-                   value=\"";
-            // line 914
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::default(($context["searchPharmacy"] ?? null), "")) : ("")), "html", null, true);
-            yield "\">
-        </div>
-        ";
-        }
-        // line 917
+        // line 987
+        yield from $this->load("marketplace/pharmacy/_filters.html.twig", 987)->unwrap()->yield(CoreExtension::toArray(["mode" =>         // line 988
+($context["mode"] ?? null), "pharmacies" => ((        // line 989
+array_key_exists("pharmacies", $context)) ? (Twig\Extension\CoreExtension::default(($context["pharmacies"] ?? null), [])) : ([])), "selectedCountry" => ((        // line 990
+array_key_exists("selectedCountry", $context)) ? (Twig\Extension\CoreExtension::default(($context["selectedCountry"] ?? null), "")) : ("")), "selectedCity" => ((        // line 991
+array_key_exists("selectedCity", $context)) ? (Twig\Extension\CoreExtension::default(($context["selectedCity"] ?? null), "")) : ("")), "selectedPharmacy" => ((        // line 992
+array_key_exists("selectedPharmacy", $context)) ? (Twig\Extension\CoreExtension::default(($context["selectedPharmacy"] ?? null), "")) : ("")), "searchPharmacy" => ((        // line 993
+array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::default(($context["searchPharmacy"] ?? null), "")) : (""))]));
+        // line 995
         yield "
-        <div class=\"filter-actions\">
-            <button type=\"button\" id=\"applyFiltersBtn\" class=\"btn btn-primary\">
-                <i class=\"fas fa-check\"></i> Appliquer
-            </button>
-            <button type=\"button\" id=\"clearFiltersBtn\" class=\"btn btn-outline-secondary\">
-                <i class=\"fas fa-eraser\"></i> Effacer
-            </button>
-        </div>
-    </form>
-
-    ";
-        // line 929
-        yield "    <div id=\"pharmacySelector\" class=\"pharmacy-select-container ";
-        if (((($context["mode"] ?? null) == "product") && ($context["selectedCity"] ?? null))) {
-            yield "visible";
-        }
-        yield "\">
-        <div class=\"filter-group\" style=\"margin-top: 0;\">
-            <div class=\"filter-item\" style=\"flex: 1;\">
-                <label for=\"pharmacySelect\">
-                    <i class=\"fas fa-store text-primary me-1\"></i> Pharmacie
-                </label>
-                <select id=\"pharmacySelect\" class=\"form-select\" ";
-        // line 935
-        if ((($tmp =  !($context["selectedCity"] ?? null)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-            yield "disabled";
-        }
-        yield ">
-                    <option value=\"\">-- Sélectionnez une pharmacie --</option>
-                    ";
-        // line 937
-        if ((Twig\Extension\CoreExtension::length($this->env->getCharset(), ($context["pharmacies"] ?? null)) > 0)) {
-            // line 938
-            yield "                        ";
-            $context['_parent'] = $context;
-            $context['_seq'] = CoreExtension::ensureTraversable(($context["pharmacies"] ?? null));
-            foreach ($context['_seq'] as $context["_key"] => $context["pharmacy"]) {
-                // line 939
-                yield "                            <option value=\"";
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "id", [], "any", false, false, false, 939), "html", null, true);
-                yield "\" ";
-                if ((($context["selectedPharmacy"] ?? null) == CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "id", [], "any", false, false, false, 939))) {
-                    yield "selected";
-                }
-                yield ">
-                                ";
-                // line 940
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "name", [], "any", false, false, false, 940), "html", null, true);
-                yield "
-                            </option>
-                        ";
-            }
-            $_parent = $context['_parent'];
-            unset($context['_seq'], $context['_key'], $context['pharmacy'], $context['_parent']);
-            $context = array_intersect_key($context, $_parent) + $_parent;
-            // line 943
-            yield "                    ";
-        }
-        // line 944
-        yield "                </select>
-            </div>
-        </div>
-    </div>
-</div>
-
 ";
-        // line 953
+        // line 999
         yield "<div id=\"resultsContainer\" class=\"mt-4\">
     ";
-        // line 954
+        // line 1000
         if ((($context["mode"] ?? null) == "pharmacy")) {
-            // line 955
-            yield "        ";
-            // line 956
-            yield "        ";
-            // line 957
-            yield "        ";
-            // line 958
+            // line 1001
             yield "        ";
             if ((($tmp = ($context["selectedPharmacyData"] ?? null)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                // line 959
+                // line 1002
                 yield "            ";
-                // line 960
-                yield "            ";
-                yield Twig\Extension\CoreExtension::include($this->env, $context, "marketplace/pharmacy/_pharmacy_detail.html.twig", ["selectedPharmacyData" =>                 // line 961
-($context["selectedPharmacyData"] ?? null), "selectedCountry" =>                 // line 962
-($context["selectedCountry"] ?? null), "selectedCity" =>                 // line 963
-($context["selectedCity"] ?? null), "searchPharmacy" => ((                // line 964
+                yield Twig\Extension\CoreExtension::include($this->env, $context, "marketplace/pharmacy/_pharmacy_detail.html.twig", ["selectedPharmacyData" =>                 // line 1003
+($context["selectedPharmacyData"] ?? null), "selectedCountry" =>                 // line 1004
+($context["selectedCountry"] ?? null), "selectedCity" =>                 // line 1005
+($context["selectedCity"] ?? null), "searchPharmacy" => ((                // line 1006
 array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::default(($context["searchPharmacy"] ?? null), "")) : (""))]);
-                // line 965
+                // line 1007
                 yield "
         ";
-            } elseif ((            // line 966
+            } elseif ((            // line 1008
 ($context["selectedCountry"] ?? null) && ($context["selectedCity"] ?? null))) {
-                // line 967
-                yield "            ";
-                // line 968
+                // line 1009
                 yield "            ";
                 if ((Twig\Extension\CoreExtension::length($this->env->getCharset(), ($context["pharmacies"] ?? null)) > 0)) {
-                    // line 969
+                    // line 1010
                     yield "                <div class=\"section-title\">
                     <i class=\"fas fa-clock me-2\"></i>
                     Pharmacies de garde à <span class=\"text-primary\">";
-                    // line 971
+                    // line 1012
                     yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["selectedCity"] ?? null), "html", null, true);
                     yield "</span>
                     <span class=\"badge-count\">
                         <i class=\"fas fa-check-circle me-1\"></i>
                         ";
-                    // line 974
+                    // line 1015
                     yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["totalPharmacies"] ?? null), "html", null, true);
                     yield " pharmacie(s) de garde
                     </span>
@@ -1141,11 +1133,11 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
 
                 <div class=\"pharmacy-grid\">
                     ";
-                    // line 979
+                    // line 1020
                     $context['_parent'] = $context;
                     $context['_seq'] = CoreExtension::ensureTraversable(($context["pharmacies"] ?? null));
                     foreach ($context['_seq'] as $context["_key"] => $context["pharmacy"]) {
-                        // line 980
+                        // line 1021
                         yield "                        <div class=\"pharmacy-card\">
                             <div class=\"d-flex gap-3 align-items-start\">
                                 <div class=\"pharmacy-icon\">
@@ -1153,84 +1145,84 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                                 </div>
                                 <div class=\"flex-grow-1\">
                                     <div class=\"pharmacy-name\">";
-                        // line 986
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "name", [], "any", false, false, false, 986), "html", null, true);
+                        // line 1027
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "name", [], "any", false, false, false, 1027), "html", null, true);
                         yield "</div>
                                     <div class=\"pharmacy-address\">
                                         <i class=\"fas fa-map-marker-alt\"></i> ";
-                        // line 988
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "address", [], "any", false, false, false, 988), "html", null, true);
+                        // line 1029
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "address", [], "any", false, false, false, 1029), "html", null, true);
                         yield ", ";
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "city", [], "any", false, false, false, 988), "html", null, true);
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "city", [], "any", false, false, false, 1029), "html", null, true);
                         yield "
                                     </div>
                                     ";
-                        // line 990
-                        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "phone", [], "any", false, false, false, 990)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                            // line 991
+                        // line 1031
+                        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "phone", [], "any", false, false, false, 1031)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                            // line 1032
                             yield "                                        <div class=\"pharmacy-address\">
                                             <i class=\"fas fa-phone\"></i> ";
-                            // line 992
-                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "phone", [], "any", false, false, false, 992), "html", null, true);
+                            // line 1033
+                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "phone", [], "any", false, false, false, 1033), "html", null, true);
                             yield "
                                         </div>
                                     ";
                         }
-                        // line 995
+                        // line 1036
                         yield "                                    <div class=\"mt-2\">
                                         <span class=\"guard-badge active\">
                                             <i class=\"fas fa-clock\"></i> En garde maintenant
                                         </span>
                                         ";
-                        // line 999
-                        if ((CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "guardDays", [], "any", true, true, false, 999) && (Twig\Extension\CoreExtension::length($this->env->getCharset(), CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "guardDays", [], "any", false, false, false, 999)) > 0))) {
-                            // line 1000
+                        // line 1040
+                        if ((CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "guardDays", [], "any", true, true, false, 1040) && (Twig\Extension\CoreExtension::length($this->env->getCharset(), CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "guardDays", [], "any", false, false, false, 1040)) > 0))) {
+                            // line 1041
                             yield "                                            <span class=\"text-muted ms-2\" style=\"font-size: 0.75rem;\">
                                                 ";
-                            // line 1001
+                            // line 1042
                             $context["daysList"] = [];
-                            // line 1002
+                            // line 1043
                             yield "                                                ";
                             $context['_parent'] = $context;
-                            $context['_seq'] = CoreExtension::ensureTraversable(CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "guardDays", [], "any", false, false, false, 1002));
+                            $context['_seq'] = CoreExtension::ensureTraversable(CoreExtension::getAttribute($this->env, $this->source, $context["pharmacy"], "guardDays", [], "any", false, false, false, 1043));
                             foreach ($context['_seq'] as $context["dayKey"] => $context["dayData"]) {
-                                // line 1003
+                                // line 1044
                                 yield "                                                    ";
-                                $context["daysList"] = Twig\Extension\CoreExtension::merge(($context["daysList"] ?? null), [(((((CoreExtension::getAttribute($this->env, $this->source, $context["dayData"], "day", [], "any", false, false, false, 1003) . " (") . CoreExtension::getAttribute($this->env, $this->source, $context["dayData"], "start", [], "any", false, false, false, 1003)) . "-") . CoreExtension::getAttribute($this->env, $this->source, $context["dayData"], "end", [], "any", false, false, false, 1003)) . ")")]);
-                                // line 1004
+                                $context["daysList"] = Twig\Extension\CoreExtension::merge(($context["daysList"] ?? null), [(((((CoreExtension::getAttribute($this->env, $this->source, $context["dayData"], "day", [], "any", false, false, false, 1044) . " (") . CoreExtension::getAttribute($this->env, $this->source, $context["dayData"], "start", [], "any", false, false, false, 1044)) . "-") . CoreExtension::getAttribute($this->env, $this->source, $context["dayData"], "end", [], "any", false, false, false, 1044)) . ")")]);
+                                // line 1045
                                 yield "                                                ";
                             }
                             $_parent = $context['_parent'];
                             unset($context['_seq'], $context['dayKey'], $context['dayData'], $context['_parent']);
                             $context = array_intersect_key($context, $_parent) + $_parent;
-                            // line 1005
+                            // line 1046
                             yield "                                                ";
                             yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(Twig\Extension\CoreExtension::join(($context["daysList"] ?? null), ", "), "html", null, true);
                             yield "
                                             </span>
                                         ";
                         }
-                        // line 1008
+                        // line 1049
                         yield "                                    </div>
                                     <div class=\"pharmacy-actions\">
                                         <a href=\"";
-                        // line 1010
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy", "country" =>                         // line 1012
-($context["selectedCountry"] ?? null), "city" =>                         // line 1013
-($context["selectedCity"] ?? null), "pharmacy" => CoreExtension::getAttribute($this->env, $this->source,                         // line 1014
-$context["pharmacy"], "id", [], "any", false, false, false, 1014), "search_pharmacy" => ((                        // line 1015
+                        // line 1051
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy", "country" =>                         // line 1053
+($context["selectedCountry"] ?? null), "city" =>                         // line 1054
+($context["selectedCity"] ?? null), "pharmacy" => CoreExtension::getAttribute($this->env, $this->source,                         // line 1055
+$context["pharmacy"], "id", [], "any", false, false, false, 1055), "search_pharmacy" => ((                        // line 1056
 array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::default(($context["searchPharmacy"] ?? null), "")) : (""))]), "html", null, true);
-                        // line 1016
+                        // line 1057
                         yield "\" class=\"btn btn-sm btn-primary\">
                                             <i class=\"fas fa-info-circle me-1\"></i> Détails
                                         </a>
                                         <a href=\"";
-                        // line 1019
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" =>                         // line 1021
-($context["selectedCountry"] ?? null), "city" =>                         // line 1022
-($context["selectedCity"] ?? null), "pharmacy" => CoreExtension::getAttribute($this->env, $this->source,                         // line 1023
-$context["pharmacy"], "id", [], "any", false, false, false, 1023)]), "html", null, true);
-                        // line 1024
+                        // line 1060
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" =>                         // line 1062
+($context["selectedCountry"] ?? null), "city" =>                         // line 1063
+($context["selectedCity"] ?? null), "pharmacy" => CoreExtension::getAttribute($this->env, $this->source,                         // line 1064
+$context["pharmacy"], "id", [], "any", false, false, false, 1064)]), "html", null, true);
+                        // line 1065
                         yield "\" class=\"btn btn-sm btn-outline-primary\">
                                             <i class=\"fas fa-box me-1\"></i> Voir produits
                                         </a>
@@ -1243,86 +1235,85 @@ $context["pharmacy"], "id", [], "any", false, false, false, 1023)]), "html", nul
                     $_parent = $context['_parent'];
                     unset($context['_seq'], $context['_key'], $context['pharmacy'], $context['_parent']);
                     $context = array_intersect_key($context, $_parent) + $_parent;
-                    // line 1032
+                    // line 1073
                     yield "                </div>
 
                 ";
-                    // line 1035
-                    yield "                ";
+                    // line 1075
                     if ((($context["totalPages"] ?? null) > 1)) {
-                        // line 1036
+                        // line 1076
                         yield "                    <div class=\"pagination-container\">
                         ";
-                        // line 1037
+                        // line 1077
                         if ((($context["currentPage"] ?? null) > 1)) {
-                            // line 1038
+                            // line 1078
                             yield "                            <a href=\"";
-                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy", "country" =>                             // line 1040
-($context["selectedCountry"] ?? null), "city" =>                             // line 1041
-($context["selectedCity"] ?? null), "page" => (                            // line 1042
-($context["currentPage"] ?? null) - 1), "search_pharmacy" => ((                            // line 1043
+                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy", "country" =>                             // line 1080
+($context["selectedCountry"] ?? null), "city" =>                             // line 1081
+($context["selectedCity"] ?? null), "page" => (                            // line 1082
+($context["currentPage"] ?? null) - 1), "search_pharmacy" => ((                            // line 1083
 array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::default(($context["searchPharmacy"] ?? null), "")) : (""))]), "html", null, true);
-                            // line 1044
+                            // line 1084
                             yield "\" class=\"page-link\">
                                 <i class=\"fas fa-chevron-left\"></i>
                             </a>
                         ";
                         } else {
-                            // line 1048
+                            // line 1088
                             yield "                            <span class=\"page-link disabled\"><i class=\"fas fa-chevron-left\"></i></span>
                         ";
                         }
-                        // line 1050
+                        // line 1090
                         yield "
                         ";
-                        // line 1051
+                        // line 1091
                         $context["startPage"] = max(1, (($context["currentPage"] ?? null) - 2));
-                        // line 1052
+                        // line 1092
                         yield "                        ";
                         $context["endPage"] = min(($context["totalPages"] ?? null), (($context["currentPage"] ?? null) + 2));
-                        // line 1053
+                        // line 1093
                         yield "                        
                         ";
-                        // line 1054
+                        // line 1094
                         if ((($context["startPage"] ?? null) > 1)) {
-                            // line 1055
+                            // line 1095
                             yield "                            <a href=\"";
-                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy", "country" =>                             // line 1057
-($context["selectedCountry"] ?? null), "city" =>                             // line 1058
-($context["selectedCity"] ?? null), "page" => 1, "search_pharmacy" => ((                            // line 1060
+                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy", "country" =>                             // line 1097
+($context["selectedCountry"] ?? null), "city" =>                             // line 1098
+($context["selectedCity"] ?? null), "page" => 1, "search_pharmacy" => ((                            // line 1100
 array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::default(($context["searchPharmacy"] ?? null), "")) : (""))]), "html", null, true);
-                            // line 1061
+                            // line 1101
                             yield "\" class=\"page-link\">1</a>
                             ";
-                            // line 1062
+                            // line 1102
                             if ((($context["startPage"] ?? null) > 2)) {
-                                // line 1063
+                                // line 1103
                                 yield "                                <span class=\"page-link disabled\">…</span>
                             ";
                             }
-                            // line 1065
+                            // line 1105
                             yield "                        ";
                         }
-                        // line 1066
+                        // line 1106
                         yield "
                         ";
-                        // line 1067
+                        // line 1107
                         $context['_parent'] = $context;
                         $context['_seq'] = CoreExtension::ensureTraversable(range(($context["startPage"] ?? null), ($context["endPage"] ?? null)));
                         foreach ($context['_seq'] as $context["_key"] => $context["page"]) {
-                            // line 1068
+                            // line 1108
                             yield "                            <a href=\"";
-                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy", "country" =>                             // line 1070
-($context["selectedCountry"] ?? null), "city" =>                             // line 1071
-($context["selectedCity"] ?? null), "page" =>                             // line 1072
-$context["page"], "search_pharmacy" => ((                            // line 1073
+                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy", "country" =>                             // line 1110
+($context["selectedCountry"] ?? null), "city" =>                             // line 1111
+($context["selectedCity"] ?? null), "page" =>                             // line 1112
+$context["page"], "search_pharmacy" => ((                            // line 1113
 array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::default(($context["searchPharmacy"] ?? null), "")) : (""))]), "html", null, true);
-                            // line 1074
+                            // line 1114
                             yield "\" class=\"page-link ";
                             yield ((($context["page"] == ($context["currentPage"] ?? null))) ? ("active") : (""));
                             yield "\">
                                 ";
-                            // line 1075
+                            // line 1115
                             yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($context["page"], "html", null, true);
                             yield "
                             </a>
@@ -1331,57 +1322,57 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                         $_parent = $context['_parent'];
                         unset($context['_seq'], $context['_key'], $context['page'], $context['_parent']);
                         $context = array_intersect_key($context, $_parent) + $_parent;
-                        // line 1078
+                        // line 1118
                         yield "
                         ";
-                        // line 1079
+                        // line 1119
                         if ((($context["endPage"] ?? null) < ($context["totalPages"] ?? null))) {
-                            // line 1080
+                            // line 1120
                             yield "                            ";
                             if ((($context["endPage"] ?? null) < (($context["totalPages"] ?? null) - 1))) {
-                                // line 1081
+                                // line 1121
                                 yield "                                <span class=\"page-link disabled\">…</span>
                             ";
                             }
-                            // line 1083
+                            // line 1123
                             yield "                            <a href=\"";
-                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy", "country" =>                             // line 1085
-($context["selectedCountry"] ?? null), "city" =>                             // line 1086
-($context["selectedCity"] ?? null), "page" =>                             // line 1087
-($context["totalPages"] ?? null), "search_pharmacy" => ((                            // line 1088
+                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy", "country" =>                             // line 1125
+($context["selectedCountry"] ?? null), "city" =>                             // line 1126
+($context["selectedCity"] ?? null), "page" =>                             // line 1127
+($context["totalPages"] ?? null), "search_pharmacy" => ((                            // line 1128
 array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::default(($context["searchPharmacy"] ?? null), "")) : (""))]), "html", null, true);
-                            // line 1089
+                            // line 1129
                             yield "\" class=\"page-link\">";
                             yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["totalPages"] ?? null), "html", null, true);
                             yield "</a>
                         ";
                         }
-                        // line 1091
+                        // line 1131
                         yield "
                         ";
-                        // line 1092
+                        // line 1132
                         if ((($context["currentPage"] ?? null) < ($context["totalPages"] ?? null))) {
-                            // line 1093
+                            // line 1133
                             yield "                            <a href=\"";
-                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy", "country" =>                             // line 1095
-($context["selectedCountry"] ?? null), "city" =>                             // line 1096
-($context["selectedCity"] ?? null), "page" => (                            // line 1097
-($context["currentPage"] ?? null) + 1), "search_pharmacy" => ((                            // line 1098
+                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy", "country" =>                             // line 1135
+($context["selectedCountry"] ?? null), "city" =>                             // line 1136
+($context["selectedCity"] ?? null), "page" => (                            // line 1137
+($context["currentPage"] ?? null) + 1), "search_pharmacy" => ((                            // line 1138
 array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::default(($context["searchPharmacy"] ?? null), "")) : (""))]), "html", null, true);
-                            // line 1099
+                            // line 1139
                             yield "\" class=\"page-link\">
                                 <i class=\"fas fa-chevron-right\"></i>
                             </a>
                         ";
                         } else {
-                            // line 1103
+                            // line 1143
                             yield "                            <span class=\"page-link disabled\"><i class=\"fas fa-chevron-right\"></i></span>
                         ";
                         }
-                        // line 1105
+                        // line 1145
                         yield "
                         <span class=\"page-info\">Page ";
-                        // line 1106
+                        // line 1146
                         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["currentPage"] ?? null), "html", null, true);
                         yield " sur ";
                         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["totalPages"] ?? null), "html", null, true);
@@ -1389,29 +1380,29 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                     </div>
                 ";
                     }
-                    // line 1109
+                    // line 1149
                     yield "
             ";
                 } else {
-                    // line 1111
+                    // line 1151
                     yield "                <div class=\"empty-state\">
                     <i class=\"fas fa-clock\" style=\"color: #f59e0b;\"></i>
                     <h4>Aucune pharmacie de garde trouvée</h4>
                     <p class=\"text-muted\">
                         ";
-                    // line 1115
+                    // line 1155
                     if ((($tmp = ((array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::default(($context["searchPharmacy"] ?? null), "")) : (""))) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                        // line 1116
+                        // line 1156
                         yield "                            Aucune pharmacie de garde ne correspond à \"";
                         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["searchPharmacy"] ?? null), "html", null, true);
                         yield "\" dans cette ville.
                         ";
                     } else {
-                        // line 1118
+                        // line 1158
                         yield "                            Aucune pharmacie de garde disponible dans cette ville pour le moment.
                         ";
                     }
-                    // line 1120
+                    // line 1160
                     yield "                    </p>
                     <div class=\"mt-3\">
                         <small class=\"text-muted d-block mb-2\">
@@ -1419,20 +1410,20 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                             Les pharmacies de garde sont affichées automatiquement en fonction de l'heure actuelle.
                         </small>
                         ";
-                    // line 1126
+                    // line 1166
                     if ((($tmp = ((array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::default(($context["searchPharmacy"] ?? null), "")) : (""))) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                        // line 1127
+                        // line 1167
                         yield "                            <a href=\"";
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy", "country" =>                         // line 1129
-($context["selectedCountry"] ?? null), "city" =>                         // line 1130
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy", "country" =>                         // line 1169
+($context["selectedCountry"] ?? null), "city" =>                         // line 1170
 ($context["selectedCity"] ?? null)]), "html", null, true);
-                        // line 1131
+                        // line 1171
                         yield "\" class=\"btn btn-primary mt-2\">
                                 <i class=\"fas fa-undo me-1\"></i> Voir toutes les pharmacies de garde
                             </a>
                         ";
                     } else {
-                        // line 1135
+                        // line 1175
                         yield "                            <a href=\"";
                         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "pharmacy"]);
                         yield "\" class=\"btn btn-primary mt-2\">
@@ -1440,16 +1431,16 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                             </a>
                         ";
                     }
-                    // line 1139
+                    // line 1179
                     yield "                    </div>
                 </div>
             ";
                 }
-                // line 1142
+                // line 1182
                 yield "
         ";
             } else {
-                // line 1144
+                // line 1184
                 yield "            <div class=\"empty-state\">
                 <i class=\"fas fa-search-location\"></i>
                 <h4>Sélectionnez un pays et une ville</h4>
@@ -1457,22 +1448,14 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
             </div>
         ";
             }
-            // line 1150
+            // line 1190
             yield "
     ";
         } else {
-            // line 1152
-            yield "        ";
-            // line 1153
-            yield "        ";
-            // line 1154
-            yield "        ";
-            // line 1155
+            // line 1192
             yield "        ";
             if ((($tmp = ($context["selectedPharmacyData"] ?? null)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                // line 1156
-                yield "            ";
-                // line 1157
+                // line 1193
                 yield "            <div class=\"pharmacy-selected-info\">
                 <div class=\"d-flex align-items-center gap-3\">
                     <i class=\"fas fa-store\" style=\"font-size: 1.5rem; color: var(--primary-color);\"></i>
@@ -1480,55 +1463,54 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                         <span class=\"pharmacy-name\">
                             <i class=\"fas fa-hospital me-1\"></i>
                             ";
-                // line 1163
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, ($context["selectedPharmacyData"] ?? null), "companyName", [], "any", false, false, false, 1163), "html", null, true);
+                // line 1199
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, ($context["selectedPharmacyData"] ?? null), "companyName", [], "any", false, false, false, 1199), "html", null, true);
                 yield "
                         </span>
                         <span class=\"text-muted ms-2\">- ";
-                // line 1165
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, ($context["selectedPharmacyData"] ?? null), "city", [], "any", false, false, false, 1165), "html", null, true);
+                // line 1201
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, ($context["selectedPharmacyData"] ?? null), "city", [], "any", false, false, false, 1201), "html", null, true);
                 yield "</span>
                         
                         ";
-                // line 1168
-                yield "                        ";
-                $context["guardPeriods"] = ((CoreExtension::getAttribute($this->env, $this->source, ($context["selectedPharmacyData"] ?? null), "guardPeriods", [], "any", true, true, false, 1168)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, ($context["selectedPharmacyData"] ?? null), "guardPeriods", [], "any", false, false, false, 1168), [])) : ([]));
-                // line 1169
+                // line 1203
+                $context["guardPeriods"] = ((CoreExtension::getAttribute($this->env, $this->source, ($context["selectedPharmacyData"] ?? null), "guardPeriods", [], "any", true, true, false, 1203)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, ($context["selectedPharmacyData"] ?? null), "guardPeriods", [], "any", false, false, false, 1203), [])) : ([]));
+                // line 1204
                 yield "                        ";
                 if ((is_iterable(($context["guardPeriods"] ?? null)) && (Twig\Extension\CoreExtension::length($this->env->getCharset(), ($context["guardPeriods"] ?? null)) > 0))) {
-                    // line 1170
+                    // line 1205
                     yield "                            ";
                     $context["isOnGuard"] = false;
-                    // line 1171
+                    // line 1206
                     yield "                            ";
                     $context["now"] = $this->extensions['Twig\Extension\CoreExtension']->convertDate();
-                    // line 1172
+                    // line 1207
                     yield "                            ";
                     $context["currentDay"] = Twig\Extension\CoreExtension::lower($this->env->getCharset(), $this->extensions['Twig\Extension\CoreExtension']->formatDate(($context["now"] ?? null), "l"));
-                    // line 1173
+                    // line 1208
                     yield "                            ";
                     $context["currentTime"] = $this->extensions['Twig\Extension\CoreExtension']->formatDate(($context["now"] ?? null), "H:i");
-                    // line 1174
+                    // line 1209
                     yield "                            ";
                     $context['_parent'] = $context;
                     $context['_seq'] = CoreExtension::ensureTraversable(($context["guardPeriods"] ?? null));
                     foreach ($context['_seq'] as $context["_key"] => $context["period"]) {
-                        // line 1175
+                        // line 1210
                         yield "                                ";
-                        if ((((((CoreExtension::getAttribute($this->env, $this->source, $context["period"], "day", [], "any", true, true, false, 1175)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["period"], "day", [], "any", false, false, false, 1175), "")) : ("")) == ($context["currentDay"] ?? null)) && (((CoreExtension::getAttribute($this->env, $this->source, $context["period"], "start", [], "any", true, true, false, 1175)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["period"], "start", [], "any", false, false, false, 1175), "")) : ("")) <= ($context["currentTime"] ?? null))) && (((CoreExtension::getAttribute($this->env, $this->source, $context["period"], "end", [], "any", true, true, false, 1175)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["period"], "end", [], "any", false, false, false, 1175), "")) : ("")) >= ($context["currentTime"] ?? null)))) {
-                            // line 1176
+                        if ((((((CoreExtension::getAttribute($this->env, $this->source, $context["period"], "day", [], "any", true, true, false, 1210)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["period"], "day", [], "any", false, false, false, 1210), "")) : ("")) == ($context["currentDay"] ?? null)) && (((CoreExtension::getAttribute($this->env, $this->source, $context["period"], "start", [], "any", true, true, false, 1210)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["period"], "start", [], "any", false, false, false, 1210), "")) : ("")) <= ($context["currentTime"] ?? null))) && (((CoreExtension::getAttribute($this->env, $this->source, $context["period"], "end", [], "any", true, true, false, 1210)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["period"], "end", [], "any", false, false, false, 1210), "")) : ("")) >= ($context["currentTime"] ?? null)))) {
+                            // line 1211
                             yield "                                    ";
                             $context["isOnGuard"] = true;
-                            // line 1177
+                            // line 1212
                             yield "                                ";
                         }
-                        // line 1178
+                        // line 1213
                         yield "                            ";
                     }
                     $_parent = $context['_parent'];
                     unset($context['_seq'], $context['_key'], $context['period'], $context['_parent']);
                     $context = array_intersect_key($context, $_parent) + $_parent;
-                    // line 1179
+                    // line 1214
                     yield "                            <span class=\"guard-badge ";
                     yield (((($tmp = ($context["isOnGuard"] ?? null)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ("active") : ("inactive"));
                     yield " ms-2\" style=\"";
@@ -1536,50 +1518,48 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                     yield "\">
                                 <i class=\"fas fa-clock\"></i> 
                                 ";
-                    // line 1181
+                    // line 1216
                     yield (((($tmp = ($context["isOnGuard"] ?? null)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ("En garde") : ("Pas de garde"));
                     yield "
                             </span>
                         ";
                 } else {
-                    // line 1184
-                    yield "                            ";
-                    // line 1185
+                    // line 1219
                     yield "                            <span class=\"guard-badge inactive ms-2\" style=\"background:#fee2e2;color:#dc2626;\">
                                 <i class=\"fas fa-clock\"></i> 
                                 Pas de garde
                             </span>
                         ";
                 }
-                // line 1190
+                // line 1224
                 yield "                    </div>
                 </div>
                 <a href=\"";
-                // line 1192
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" =>                 // line 1194
-($context["selectedCountry"] ?? null), "city" =>                 // line 1195
+                // line 1226
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" =>                 // line 1228
+($context["selectedCountry"] ?? null), "city" =>                 // line 1229
 ($context["selectedCity"] ?? null)]), "html", null, true);
-                // line 1196
+                // line 1230
                 yield "\" class=\"btn btn-sm btn-outline-primary\">
                     <i class=\"fas fa-undo\"></i> Changer de pharmacie
                 </a>
             </div>
 
             ";
-                // line 1202
+                // line 1236
                 yield "            <div class=\"product-filters-container\">
                 <form method=\"get\" id=\"productFilterForm\" class=\"filter-group\">
                     <input type=\"hidden\" name=\"mode\" value=\"product\">
                     <input type=\"hidden\" name=\"country\" value=\"";
-                // line 1205
+                // line 1239
                 yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["selectedCountry"] ?? null), "html", null, true);
                 yield "\">
                     <input type=\"hidden\" name=\"city\" value=\"";
-                // line 1206
+                // line 1240
                 yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["selectedCity"] ?? null), "html", null, true);
                 yield "\">
                     <input type=\"hidden\" name=\"pharmacy\" value=\"";
-                // line 1207
+                // line 1241
                 yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["selectedPharmacy"] ?? null), "html", null, true);
                 yield "\">
                     <input type=\"hidden\" name=\"filter_applied\" value=\"1\">
@@ -1589,54 +1569,11 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                         <select name=\"category\" id=\"categorySelect\" class=\"form-select\">
                             <option value=\"\">Toutes les catégories</option>
                             ";
-                // line 1214
-                if ((Twig\Extension\CoreExtension::length($this->env->getCharset(), ($context["categories"] ?? null)) > 0)) {
-                    // line 1215
-                    yield "                                ";
-                    $context['_parent'] = $context;
-                    $context['_seq'] = CoreExtension::ensureTraversable(($context["categories"] ?? null));
-                    foreach ($context['_seq'] as $context["_key"] => $context["category"]) {
-                        // line 1216
-                        yield "                                    <option value=\"";
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 1216), "html", null, true);
-                        yield "\" ";
-                        if ((CoreExtension::getAttribute($this->env, $this->source, $context["category"], "id", [], "any", false, false, false, 1216) == ($context["selectedCategory"] ?? null))) {
-                            yield "selected";
-                        }
-                        yield ">
-                                        ";
-                        // line 1217
-                        $context['_parent'] = $context;
-                        $context['_seq'] = CoreExtension::ensureTraversable(range(0, CoreExtension::getAttribute($this->env, $this->source, $context["category"], "level", [], "any", false, false, false, 1217)));
-                        foreach ($context['_seq'] as $context["_key"] => $context["i"]) {
-                            yield "&nbsp;&nbsp;";
-                        }
-                        $_parent = $context['_parent'];
-                        unset($context['_seq'], $context['_key'], $context['i'], $context['_parent']);
-                        $context = array_intersect_key($context, $_parent) + $_parent;
-                        // line 1218
-                        yield "                                        ";
-                        if ((CoreExtension::getAttribute($this->env, $this->source, $context["category"], "level", [], "any", false, false, false, 1218) > 0)) {
-                            yield "↳";
-                        }
-                        // line 1219
-                        yield "                                        ";
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "name", [], "any", false, false, false, 1219), "html", null, true);
-                        yield "
-                                        <span class=\"text-muted\">(";
-                        // line 1220
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["category"], "productCount", [], "any", false, false, false, 1220), "html", null, true);
-                        yield ")</span>
-                                    </option>
-                                ";
-                    }
-                    $_parent = $context['_parent'];
-                    unset($context['_seq'], $context['_key'], $context['category'], $context['_parent']);
-                    $context = array_intersect_key($context, $_parent) + $_parent;
-                    // line 1223
-                    yield "                            ";
-                }
-                // line 1224
+                // line 1248
+                yield from $this->load("marketplace/pharmacy/_category_options.html.twig", 1248)->unwrap()->yield(CoreExtension::toArray(["categories" => ((                // line 1249
+array_key_exists("categories", $context)) ? (Twig\Extension\CoreExtension::default(($context["categories"] ?? null), [])) : ([])), "selected" => ((                // line 1250
+array_key_exists("selectedCategory", $context)) ? (Twig\Extension\CoreExtension::default(($context["selectedCategory"] ?? null), "")) : (""))]));
+                // line 1252
                 yield "                        </select>
                     </div>
 
@@ -1645,14 +1582,14 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                         <select name=\"form\" id=\"formSelect\" class=\"form-select\">
                             <option value=\"\">Toutes les formes</option>
                             ";
-                // line 1231
+                // line 1259
                 if ((Twig\Extension\CoreExtension::length($this->env->getCharset(), ((array_key_exists("forms", $context)) ? (Twig\Extension\CoreExtension::default(($context["forms"] ?? null), [])) : ([]))) > 0)) {
-                    // line 1232
+                    // line 1260
                     yield "                                ";
                     $context['_parent'] = $context;
                     $context['_seq'] = CoreExtension::ensureTraversable(($context["forms"] ?? null));
                     foreach ($context['_seq'] as $context["_key"] => $context["form"]) {
-                        // line 1233
+                        // line 1261
                         yield "                                    <option value=\"";
                         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($context["form"], "html", null, true);
                         yield "\" ";
@@ -1667,10 +1604,10 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                     $_parent = $context['_parent'];
                     unset($context['_seq'], $context['_key'], $context['form'], $context['_parent']);
                     $context = array_intersect_key($context, $_parent) + $_parent;
-                    // line 1235
+                    // line 1263
                     yield "                            ";
                 }
-                // line 1236
+                // line 1264
                 yield "                        </select>
                     </div>
 
@@ -1678,7 +1615,7 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                         <label for=\"dosageInput\"><i class=\"fas fa-weight text-primary me-1\"></i> Dosage</label>
                         <input type=\"text\" name=\"dosage\" id=\"dosageInput\" class=\"form-control\" 
                                placeholder=\"ex: 500mg, 10ml...\" value=\"";
-                // line 1242
+                // line 1270
                 yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((array_key_exists("selectedDosage", $context)) ? (Twig\Extension\CoreExtension::default(($context["selectedDosage"] ?? null), "")) : ("")), "html", null, true);
                 yield "\">
                     </div>
@@ -1687,7 +1624,7 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                         <div class=\"prescription-check\">
                             <input type=\"checkbox\" name=\"prescription_required\" id=\"prescriptionCheck\" 
                                    value=\"1\" ";
-                // line 1248
+                // line 1276
                 yield (((($context["prescriptionRequired"] ?? null) == "1")) ? ("checked") : (""));
                 yield ">
                             <label for=\"prescriptionCheck\">
@@ -1695,277 +1632,277 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                             </label>
                         </div>
                     </div>
-
-                    <div class=\"filter-actions\">
-                        <button type=\"submit\" class=\"btn btn-primary\">
-                            <i class=\"fas fa-filter\"></i> Filtrer
-                        </button>
-                        <a href=\"";
-                // line 1259
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" =>                 // line 1261
-($context["selectedCountry"] ?? null), "city" =>                 // line 1262
-($context["selectedCity"] ?? null), "pharmacy" =>                 // line 1263
-($context["selectedPharmacy"] ?? null)]), "html", null, true);
-                // line 1264
-                yield "\" class=\"btn btn-outline-secondary\">
-                            <i class=\"fas fa-eraser\"></i> Effacer
-                        </a>
-                    </div>
                 </form>
+
+                ";
+                // line 1285
+                yield "                <div class=\"filter-actions product-filter-actions\">
+                    <button type=\"submit\" form=\"productFilterForm\" class=\"btn btn-primary\">
+                        <i class=\"fas fa-filter\"></i> Filtrer
+                    </button>
+                    <a href=\"";
+                // line 1289
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" =>                 // line 1291
+($context["selectedCountry"] ?? null), "city" =>                 // line 1292
+($context["selectedCity"] ?? null), "pharmacy" =>                 // line 1293
+($context["selectedPharmacy"] ?? null)]), "html", null, true);
+                // line 1294
+                yield "\" class=\"btn btn-outline-secondary\">
+                        <i class=\"fas fa-eraser\"></i> Effacer
+                    </a>
+                </div>
 
                 <div class=\"filter-status\">
                     ";
-                // line 1271
+                // line 1300
                 if ((($tmp = ((array_key_exists("filterApplied", $context)) ? (Twig\Extension\CoreExtension::default(($context["filterApplied"] ?? null), false)) : (false))) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                    // line 1272
+                    // line 1301
                     yield "                        <span class=\"applied\"><i class=\"fas fa-check-circle\"></i> Filtres appliqués</span>
                     ";
                 } else {
-                    // line 1274
+                    // line 1303
                     yield "                        <span><i class=\"fas fa-info-circle\"></i> Tous les produits sont affichés</span>
                     ";
                 }
-                // line 1276
+                // line 1305
                 yield "                </div>
 
                 ";
-                // line 1278
+                // line 1307
                 $context["hasActiveFilters"] = (((($context["selectedCategory"] ?? null) || ($context["selectedForm"] ?? null)) || ($context["selectedDosage"] ?? null)) ||  !(null === ($context["prescriptionRequired"] ?? null)));
-                // line 1279
+                // line 1308
                 yield "                ";
                 if ((($tmp = ($context["hasActiveFilters"] ?? null)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                    // line 1280
+                    // line 1309
                     yield "                    <div class=\"active-filters\">
                         <span class=\"text-muted\" style=\"font-size: 0.85rem; font-weight: 500;\">Filtres actifs :</span>
                         ";
-                    // line 1282
+                    // line 1311
                     if ((($tmp = ($context["selectedCategory"] ?? null)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                        // line 1283
+                        // line 1312
                         yield "                            ";
                         $context["categoryName"] = "";
-                        // line 1284
+                        // line 1313
                         yield "                            ";
                         $context['_parent'] = $context;
                         $context['_seq'] = CoreExtension::ensureTraversable(($context["categories"] ?? null));
                         foreach ($context['_seq'] as $context["_key"] => $context["cat"]) {
-                            // line 1285
+                            // line 1314
                             yield "                                ";
-                            if ((CoreExtension::getAttribute($this->env, $this->source, $context["cat"], "id", [], "any", false, false, false, 1285) == ($context["selectedCategory"] ?? null))) {
-                                $context["categoryName"] = CoreExtension::getAttribute($this->env, $this->source, $context["cat"], "name", [], "any", false, false, false, 1285);
+                            if ((CoreExtension::getAttribute($this->env, $this->source, $context["cat"], "id", [], "any", false, false, false, 1314) == ($context["selectedCategory"] ?? null))) {
+                                $context["categoryName"] = CoreExtension::getAttribute($this->env, $this->source, $context["cat"], "name", [], "any", false, false, false, 1314);
                             }
-                            // line 1286
+                            // line 1315
                             yield "                            ";
                         }
                         $_parent = $context['_parent'];
                         unset($context['_seq'], $context['_key'], $context['cat'], $context['_parent']);
                         $context = array_intersect_key($context, $_parent) + $_parent;
-                        // line 1287
+                        // line 1316
                         yield "                            <span class=\"filter-tag\">
                                 <i class=\"fas fa-tag\"></i> ";
-                        // line 1288
+                        // line 1317
                         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["categoryName"] ?? null), "html", null, true);
                         yield "
                                 <a href=\"";
-                        // line 1289
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" =>                         // line 1291
-($context["selectedCountry"] ?? null), "city" =>                         // line 1292
-($context["selectedCity"] ?? null), "pharmacy" =>                         // line 1293
-($context["selectedPharmacy"] ?? null), "form" =>                         // line 1294
-($context["selectedForm"] ?? null), "dosage" =>                         // line 1295
-($context["selectedDosage"] ?? null), "prescription_required" =>                         // line 1296
+                        // line 1318
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" =>                         // line 1320
+($context["selectedCountry"] ?? null), "city" =>                         // line 1321
+($context["selectedCity"] ?? null), "pharmacy" =>                         // line 1322
+($context["selectedPharmacy"] ?? null), "form" =>                         // line 1323
+($context["selectedForm"] ?? null), "dosage" =>                         // line 1324
+($context["selectedDosage"] ?? null), "prescription_required" =>                         // line 1325
 ($context["prescriptionRequired"] ?? null), "filter_applied" => 1]), "html", null, true);
-                        // line 1298
+                        // line 1327
                         yield "\" class=\"remove-filter\"><i class=\"fas fa-times\"></i></a>
                             </span>
                         ";
                     }
-                    // line 1301
+                    // line 1330
                     yield "                        ";
                     if ((($tmp = ($context["selectedForm"] ?? null)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                        // line 1302
+                        // line 1331
                         yield "                            <span class=\"filter-tag\">
                                 <i class=\"fas fa-capsules\"></i> ";
-                        // line 1303
+                        // line 1332
                         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["selectedForm"] ?? null), "html", null, true);
                         yield "
                                 <a href=\"";
-                        // line 1304
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" =>                         // line 1306
-($context["selectedCountry"] ?? null), "city" =>                         // line 1307
-($context["selectedCity"] ?? null), "pharmacy" =>                         // line 1308
-($context["selectedPharmacy"] ?? null), "category" =>                         // line 1309
-($context["selectedCategory"] ?? null), "dosage" =>                         // line 1310
-($context["selectedDosage"] ?? null), "prescription_required" =>                         // line 1311
+                        // line 1333
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" =>                         // line 1335
+($context["selectedCountry"] ?? null), "city" =>                         // line 1336
+($context["selectedCity"] ?? null), "pharmacy" =>                         // line 1337
+($context["selectedPharmacy"] ?? null), "category" =>                         // line 1338
+($context["selectedCategory"] ?? null), "dosage" =>                         // line 1339
+($context["selectedDosage"] ?? null), "prescription_required" =>                         // line 1340
 ($context["prescriptionRequired"] ?? null), "filter_applied" => 1]), "html", null, true);
-                        // line 1313
+                        // line 1342
                         yield "\" class=\"remove-filter\"><i class=\"fas fa-times\"></i></a>
                             </span>
                         ";
                     }
-                    // line 1316
+                    // line 1345
                     yield "                        ";
                     if ((($tmp = ($context["selectedDosage"] ?? null)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
-                        // line 1317
+                        // line 1346
                         yield "                            <span class=\"filter-tag\">
                                 <i class=\"fas fa-weight\"></i> ";
-                        // line 1318
+                        // line 1347
                         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["selectedDosage"] ?? null), "html", null, true);
                         yield "
                                 <a href=\"";
-                        // line 1319
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" =>                         // line 1321
-($context["selectedCountry"] ?? null), "city" =>                         // line 1322
-($context["selectedCity"] ?? null), "pharmacy" =>                         // line 1323
-($context["selectedPharmacy"] ?? null), "category" =>                         // line 1324
-($context["selectedCategory"] ?? null), "form" =>                         // line 1325
-($context["selectedForm"] ?? null), "prescription_required" =>                         // line 1326
+                        // line 1348
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" =>                         // line 1350
+($context["selectedCountry"] ?? null), "city" =>                         // line 1351
+($context["selectedCity"] ?? null), "pharmacy" =>                         // line 1352
+($context["selectedPharmacy"] ?? null), "category" =>                         // line 1353
+($context["selectedCategory"] ?? null), "form" =>                         // line 1354
+($context["selectedForm"] ?? null), "prescription_required" =>                         // line 1355
 ($context["prescriptionRequired"] ?? null), "filter_applied" => 1]), "html", null, true);
-                        // line 1328
+                        // line 1357
                         yield "\" class=\"remove-filter\"><i class=\"fas fa-times\"></i></a>
                             </span>
                         ";
                     }
-                    // line 1331
+                    // line 1360
                     yield "                        ";
                     if ((($context["prescriptionRequired"] ?? null) == "1")) {
-                        // line 1332
+                        // line 1361
                         yield "                            <span class=\"filter-tag\">
                                 <i class=\"fas fa-prescription-bottle\"></i> Ordonnance requise
                                 <a href=\"";
-                        // line 1334
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" =>                         // line 1336
-($context["selectedCountry"] ?? null), "city" =>                         // line 1337
-($context["selectedCity"] ?? null), "pharmacy" =>                         // line 1338
-($context["selectedPharmacy"] ?? null), "category" =>                         // line 1339
-($context["selectedCategory"] ?? null), "form" =>                         // line 1340
-($context["selectedForm"] ?? null), "dosage" =>                         // line 1341
+                        // line 1363
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" =>                         // line 1365
+($context["selectedCountry"] ?? null), "city" =>                         // line 1366
+($context["selectedCity"] ?? null), "pharmacy" =>                         // line 1367
+($context["selectedPharmacy"] ?? null), "category" =>                         // line 1368
+($context["selectedCategory"] ?? null), "form" =>                         // line 1369
+($context["selectedForm"] ?? null), "dosage" =>                         // line 1370
 ($context["selectedDosage"] ?? null), "filter_applied" => 1]), "html", null, true);
-                        // line 1343
+                        // line 1372
                         yield "\" class=\"remove-filter\"><i class=\"fas fa-times\"></i></a>
                             </span>
                         ";
                     }
-                    // line 1346
+                    // line 1375
                     yield "                    </div>
                 ";
                 }
-                // line 1348
+                // line 1377
                 yield "            </div>
 
-            ";
-                // line 1351
-                yield "            <div class=\"product-select-container\">
+            <div class=\"product-select-container\">
                 <label class=\"form-label fw-semibold\">
                     <i class=\"fas fa-box text-primary me-1\"></i> Produits disponibles
                     <span class=\"badge bg-primary ms-2\">";
-                // line 1354
+                // line 1382
                 yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(Twig\Extension\CoreExtension::length($this->env->getCharset(), ($context["products"] ?? null)), "html", null, true);
                 yield "</span>
                 </label>
                 
                 ";
-                // line 1357
+                // line 1385
                 if ((Twig\Extension\CoreExtension::length($this->env->getCharset(), ($context["products"] ?? null)) > 0)) {
-                    // line 1358
+                    // line 1386
                     yield "                    <select id=\"productSelect\" class=\"form-control\">
                         <option value=\"\">-- Sélectionnez un produit --</option>
                         ";
-                    // line 1360
+                    // line 1388
                     $context['_parent'] = $context;
                     $context['_seq'] = CoreExtension::ensureTraversable(($context["products"] ?? null));
                     foreach ($context['_seq'] as $context["_key"] => $context["product"]) {
-                        // line 1361
+                        // line 1389
                         yield "                            <option value=\"";
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "id", [], "any", false, false, false, 1361), "html", null, true);
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "id", [], "any", false, false, false, 1389), "html", null, true);
                         yield "\" 
                                     data-name=\"";
-                        // line 1362
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "name", [], "any", false, false, false, 1362), "html", null, true);
+                        // line 1390
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "name", [], "any", false, false, false, 1390), "html", null, true);
                         yield "\"
                                     data-category=\"";
-                        // line 1363
-                        yield (((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["product"], "category", [], "any", false, false, false, 1363)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ($this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, $context["product"], "category", [], "any", false, false, false, 1363), "name", [], "any", false, false, false, 1363), "html", null, true)) : ("Non catégorisé"));
+                        // line 1391
+                        yield (((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["product"], "category", [], "any", false, false, false, 1391)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ($this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, $context["product"], "category", [], "any", false, false, false, 1391), "name", [], "any", false, false, false, 1391), "html", null, true)) : ("Non catégorisé"));
                         yield "\"
                                     data-price=\"";
-                        // line 1364
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Twig\Extension\CoreExtension']->formatNumber(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "salePrice", [], "any", false, false, false, 1364), 0, ",", " "), "html", null, true);
+                        // line 1392
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Twig\Extension\CoreExtension']->formatNumber(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "salePrice", [], "any", false, false, false, 1392), 0, ",", " "), "html", null, true);
                         yield " FCFA\"
                                     data-stock=\"";
-                        // line 1365
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((CoreExtension::getAttribute($this->env, $this->source, $context["product"], "stockQuantity", [], "any", true, true, false, 1365)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "stockQuantity", [], "any", false, false, false, 1365), 0)) : (0)), "html", null, true);
+                        // line 1393
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((CoreExtension::getAttribute($this->env, $this->source, $context["product"], "stockQuantity", [], "any", true, true, false, 1393)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "stockQuantity", [], "any", false, false, false, 1393), 0)) : (0)), "html", null, true);
                         yield "\"
                                     data-prescription=\"";
-                        // line 1366
-                        yield (((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["product"], "prescriptionRequired", [], "any", false, false, false, 1366)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ("true") : ("false"));
+                        // line 1394
+                        yield (((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["product"], "prescriptionRequired", [], "any", false, false, false, 1394)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) ? ("true") : ("false"));
                         yield "\"
                                     data-form=\"";
-                        // line 1367
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((CoreExtension::getAttribute($this->env, $this->source, $context["product"], "form", [], "any", true, true, false, 1367)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "form", [], "any", false, false, false, 1367), "")) : ("")), "html", null, true);
+                        // line 1395
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((CoreExtension::getAttribute($this->env, $this->source, $context["product"], "form", [], "any", true, true, false, 1395)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "form", [], "any", false, false, false, 1395), "")) : ("")), "html", null, true);
                         yield "\"
                                     data-dosage=\"";
-                        // line 1368
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((CoreExtension::getAttribute($this->env, $this->source, $context["product"], "dosage", [], "any", true, true, false, 1368)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "dosage", [], "any", false, false, false, 1368), "")) : ("")), "html", null, true);
+                        // line 1396
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((CoreExtension::getAttribute($this->env, $this->source, $context["product"], "dosage", [], "any", true, true, false, 1396)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "dosage", [], "any", false, false, false, 1396), "")) : ("")), "html", null, true);
                         yield "\"
                                     data-unit=\"";
-                        // line 1369
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((CoreExtension::getAttribute($this->env, $this->source, $context["product"], "unit", [], "any", true, true, false, 1369)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "unit", [], "any", false, false, false, 1369), "")) : ("")), "html", null, true);
+                        // line 1397
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((CoreExtension::getAttribute($this->env, $this->source, $context["product"], "unit", [], "any", true, true, false, 1397)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "unit", [], "any", false, false, false, 1397), "")) : ("")), "html", null, true);
                         yield "\"
                                     data-description=\"";
-                        // line 1370
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((CoreExtension::getAttribute($this->env, $this->source, $context["product"], "description", [], "any", true, true, false, 1370)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "description", [], "any", false, false, false, 1370), "")) : ("")), "html", null, true);
+                        // line 1398
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((CoreExtension::getAttribute($this->env, $this->source, $context["product"], "description", [], "any", true, true, false, 1398)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "description", [], "any", false, false, false, 1398), "")) : ("")), "html", null, true);
                         yield "\"
                                     data-barcode=\"";
-                        // line 1371
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((CoreExtension::getAttribute($this->env, $this->source, $context["product"], "barcode", [], "any", true, true, false, 1371)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "barcode", [], "any", false, false, false, 1371), "")) : ("")), "html", null, true);
+                        // line 1399
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((CoreExtension::getAttribute($this->env, $this->source, $context["product"], "barcode", [], "any", true, true, false, 1399)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "barcode", [], "any", false, false, false, 1399), "")) : ("")), "html", null, true);
                         yield "\">
                                 ";
-                        // line 1372
-                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "name", [], "any", false, false, false, 1372), "html", null, true);
+                        // line 1400
+                        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "name", [], "any", false, false, false, 1400), "html", null, true);
                         yield " 
                                 ";
-                        // line 1373
-                        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["product"], "form", [], "any", false, false, false, 1373)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                        // line 1401
+                        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["product"], "form", [], "any", false, false, false, 1401)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
                             yield " - ";
-                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "form", [], "any", false, false, false, 1373), "html", null, true);
+                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "form", [], "any", false, false, false, 1401), "html", null, true);
                         }
-                        // line 1374
+                        // line 1402
                         yield "                                ";
-                        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["product"], "dosage", [], "any", false, false, false, 1374)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
+                        if ((($tmp = CoreExtension::getAttribute($this->env, $this->source, $context["product"], "dosage", [], "any", false, false, false, 1402)) && $tmp instanceof Markup ? (string) $tmp : $tmp)) {
                             yield " (";
-                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "dosage", [], "any", false, false, false, 1374), "html", null, true);
+                            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["product"], "dosage", [], "any", false, false, false, 1402), "html", null, true);
                             yield ")";
                         }
-                        // line 1375
+                        // line 1403
                         yield "                            </option>
                         ";
                     }
                     $_parent = $context['_parent'];
                     unset($context['_seq'], $context['_key'], $context['product'], $context['_parent']);
                     $context = array_intersect_key($context, $_parent) + $_parent;
-                    // line 1377
+                    // line 1405
                     yield "                    </select>
                 ";
                 } else {
-                    // line 1379
+                    // line 1407
                     yield "                    <div class=\"text-center py-4\">
                         <i class=\"fas fa-box-open\" style=\"font-size: 2rem; color: var(--gray-300); display: block; margin-bottom: 0.5rem;\"></i>
                         <p class=\"text-muted\">Aucun produit disponible dans cette pharmacie.</p>
                     </div>
                 ";
                 }
-                // line 1384
+                // line 1412
                 yield "            </div>
 
         ";
-            } elseif ((            // line 1386
+            } elseif ((            // line 1414
 ($context["selectedCountry"] ?? null) && ($context["selectedCity"] ?? null))) {
-                // line 1387
+                // line 1415
                 yield "            <div class=\"empty-state\">
                 <i class=\"fas fa-store\"></i>
                 <h4>Sélectionnez une pharmacie</h4>
                 <p class=\"text-muted\">Pour rechercher des produits, veuillez sélectionner une pharmacie dans la liste ci-dessus.</p>
                 <a href=\"";
-                // line 1391
+                // line 1419
                 yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("marketplace_pharmacy_search", ["mode" => "product", "country" => ($context["selectedCountry"] ?? null), "city" => ($context["selectedCity"] ?? null)]), "html", null, true);
                 yield "\" class=\"btn btn-primary mt-3\">
                     <i class=\"fas fa-undo me-1\"></i> Actualiser
@@ -1973,7 +1910,7 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
             </div>
         ";
             } else {
-                // line 1396
+                // line 1424
                 yield "            <div class=\"empty-state\">
                 <i class=\"fas fa-search-location\"></i>
                 <h4>Sélectionnez un pays et une ville</h4>
@@ -1981,10 +1918,10 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
             </div>
         ";
             }
-            // line 1402
+            // line 1430
             yield "    ";
         }
-        // line 1403
+        // line 1431
         yield "</div>
 
 <!-- Modal Détail Produit -->
@@ -2008,14 +1945,14 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
         yield from [];
     }
 
-    // line 1424
+    // line 1452
     /**
      * @return iterable<null|scalar|\Stringable>
      */
     public function block_javascripts(array $context, array $blocks = []): iterable
     {
         $macros = $this->macros;
-        // line 1425
+        // line 1453
         yield from $this->yieldParentBlock("javascripts", $context, $blocks);
         yield "
 <script src=\"https://code.jquery.com/jquery-3.6.0.min.js\"></script>
@@ -2024,43 +1961,65 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
 
 <script>
 \$(document).ready(function() {
+    // ============================================================ //
+    // ✅ VERROU PERSISTANT (survit au rechargement de page)         //
+    // ============================================================ //
+    const REDIRECT_LOCK_KEY = 'pharmacy_search_redirect_lock';
+    const REDIRECT_LOCK_TTL = 2000;
+
+    function acquireRedirectLock() {
+        const now = Date.now();
+        const last = parseInt(sessionStorage.getItem(REDIRECT_LOCK_KEY) || '0', 10);
+        if (now - last < REDIRECT_LOCK_TTL) {
+            console.log('⏳ Verrou actif, redirection ignorée');
+            return false;
+        }
+        sessionStorage.setItem(REDIRECT_LOCK_KEY, String(now));
+        return true;
+    }
+
+    function releaseRedirectLock() {
+        sessionStorage.removeItem(REDIRECT_LOCK_KEY);
+    }
+
+    // ============================================================ //
+    // VARIABLES D'ÉTAT                                              //
+    // ============================================================ //
+    let isInitializing = true;
     let currentMode = '";
-        // line 1432
+        // line 1485
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["mode"] ?? null), "html", null, true);
         yield "';
     let selectedCountry = '";
-        // line 1433
+        // line 1486
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["selectedCountry"] ?? null), "html", null, true);
         yield "';
     let selectedCity = '";
-        // line 1434
+        // line 1487
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["selectedCity"] ?? null), "html", null, true);
         yield "';
     let selectedPharmacy = '";
-        // line 1435
+        // line 1488
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(($context["selectedPharmacy"] ?? null), "html", null, true);
         yield "';
 
-    console.log('=== 🚀 INITIALISATION ===');
-    console.log('Mode:', currentMode);
-    console.log('Pays sélectionné:', selectedCountry);
-    console.log('Ville sélectionnée:', selectedCity);
-    console.log('Pharmacie sélectionnée:', selectedPharmacy);
+    console.log('=== 🚀 INITIALISATION ===', { currentMode, selectedCountry, selectedCity, selectedPharmacy });
 
     // ============================================================ //
-    // 1. INITIALISATION SELECT2                                     //
+    // 1. INITIALISATION SELECT2 (sans déclencher de change natif)   //
     // ============================================================ //
     function initSelect2(selector) {
         const \$select = \$(selector);
         if (!\$select.length || typeof \$.fn.select2 === 'undefined') {
-            console.warn('⚠️ Select2 non disponible ou sélecteur non trouvé:', selector);
             return;
         }
         if (\$select.data('select2')) {
             \$select.select2('destroy');
-            console.log('🔄 Select2 détruit pour:', selector);
         }
-        
+
+        const wasDisabled = \$select.prop('disabled');
+        \$select.prop('disabled', true);
+
         \$select.select2({
             theme: 'default',
             width: '100%',
@@ -2068,8 +2027,11 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
             allowClear: true,
             language: 'fr'
         });
-        
+
         setTimeout(function() {
+            if (!wasDisabled) {
+                \$select.prop('disabled', false);
+            }
             const container = \$select.next('.select2-container');
             if (container.length) {
                 container.css({
@@ -2079,8 +2041,8 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                     'opacity': '1'
                 });
             }
-        }, 50);
-        
+        }, 0);
+
         console.log('✅ Select2 initialisé pour:', selector);
     }
 
@@ -2100,14 +2062,15 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                     select.append(`<option value=\"\${country.code}\" \${selectedCountry === country.code ? 'selected' : ''}>\${country.name}</option>`);
                 });
                 initSelect2('#countrySelect');
+
                 if (selectedCountry) {
-                    select.val(selectedCountry).trigger('change');
-                    console.log('✅ Pays sélectionné:', selectedCountry);
+                    select.val(selectedCountry).trigger('change.select2');
+                    loadCities(selectedCountry);
                 }
                 console.log('✅ Pays chargés:', data.length);
             },
             error: function(xhr, status, error) {
-                console.error('❌ Erreur lors du chargement des pays:', error);
+                console.error('❌ Erreur chargement pays:', error);
             }
         });
     }
@@ -2121,7 +2084,7 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
         select.prop('disabled', true).empty().append('<option value=\"\">Chargement...</option>');
 
         \$.ajax({
-            url: `/marketplace/pharmacies/api/cities?country=\${country}`,
+            url: `/marketplace/pharmacies/api/cities?country=\${encodeURIComponent(country)}`,
             method: 'GET',
             dataType: 'json',
             success: function(data) {
@@ -2131,19 +2094,22 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                         select.append(`<option value=\"\${city}\" \${selectedCity === city ? 'selected' : ''}>\${city}</option>`);
                     });
                     select.prop('disabled', false);
-                    console.log('✅ Villes chargées:', data.length);
                 } else {
                     select.append('<option value=\"\">Aucune ville trouvée</option>');
                     select.prop('disabled', true);
                 }
                 initSelect2('#citySelect');
+
                 if (selectedCity) {
-                    select.val(selectedCity).trigger('change');
-                    console.log('✅ Ville sélectionnée:', selectedCity);
+                    select.val(selectedCity).trigger('change.select2');
+                    if (currentMode === 'product') {
+                        loadPharmacies(selectedCity);
+                    }
                 }
+                console.log('✅ Villes chargées:', data ? data.length : 0);
             },
             error: function(xhr, status, error) {
-                console.error('❌ Erreur lors du chargement des villes:', error);
+                console.error('❌ Erreur chargement villes:', error);
                 select.empty().append('<option value=\"\">Erreur de chargement</option>');
                 select.prop('disabled', true);
                 initSelect2('#citySelect');
@@ -2158,115 +2124,109 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
         console.log('🏪 Chargement des pharmacies pour:', city);
         const select = \$('#pharmacySelect');
         const container = \$('#pharmacySelector');
-        
-        if (currentMode === 'product' && city) {
-            container.addClass('visible').show();
-            select.prop('disabled', true).empty().append('<option value=\"\">Chargement des pharmacies...</option>');
 
-            \$.ajax({
-                url: `/marketplace/pharmacies/api/pharmacies?city=\${city}`,
-                method: 'GET',
-                dataType: 'json',
-                success: function(data) {
-                    select.empty().append('<option value=\"\">-- Sélectionnez une pharmacie --</option>');
-                    if (data && data.length > 0) {
-                        data.forEach(function(pharmacy) {
-                            const selected = selectedPharmacy == pharmacy.id ? 'selected' : '';
-                            select.append(`<option value=\"\${pharmacy.id}\" \${selected}>\${pharmacy.name}</option>`);
-                        });
-                        select.prop('disabled', false);
-                        console.log('✅ Pharmacies chargées:', data.length);
-                    } else {
-                        select.append('<option value=\"\">Aucune pharmacie trouvée</option>');
-                        select.prop('disabled', true);
-                        console.log('⚠️ Aucune pharmacie trouvée pour cette ville');
-                    }
-                    
-                    // ✅ Réinitialiser Select2 APRÈS avoir rempli les options
-                    setTimeout(function() {
-                        initSelect2('#pharmacySelect');
-                        // Si une pharmacie est pré-sélectionnée
-                        if (selectedPharmacy) {
-                            \$('#pharmacySelect').val(selectedPharmacy).trigger('change');
-                            console.log('✅ Pharmacie pré-sélectionnée:', selectedPharmacy);
-                        }
-                    }, 200);
-                },
-                error: function(xhr, status, error) {
-                    console.error('❌ Erreur lors du chargement des pharmacies:', error);
-                    select.empty().append('<option value=\"\">Erreur de chargement</option>');
-                    select.prop('disabled', true);
-                    initSelect2('#pharmacySelect');
-                }
-            });
-        } else {
+        if (currentMode !== 'product' || !city) {
             container.removeClass('visible').hide();
             select.empty().append('<option value=\"\">-- Sélectionnez une ville d\\'abord --</option>');
             select.prop('disabled', true);
             initSelect2('#pharmacySelect');
-            console.log('ℹ️ Mode non product ou pas de ville');
+            return;
         }
+
+        container.addClass('visible').show();
+        select.prop('disabled', true).empty().append('<option value=\"\">Chargement des pharmacies...</option>');
+
+        \$.ajax({
+            url: `/marketplace/pharmacies/api/pharmacies?city=\${encodeURIComponent(city)}`,
+            method: 'GET',
+            dataType: 'json',
+            success: function(data) {
+                select.empty().append('<option value=\"\">-- Sélectionnez une pharmacie --</option>');
+                if (data && data.length > 0) {
+                    data.forEach(function(pharmacy) {
+                        const selected = selectedPharmacy == pharmacy.id ? 'selected' : '';
+                        select.append(`<option value=\"\${pharmacy.id}\" \${selected}>\${pharmacy.name}</option>`);
+                    });
+                    select.prop('disabled', false);
+                } else {
+                    select.append('<option value=\"\">Aucune pharmacie trouvée</option>');
+                    select.prop('disabled', true);
+                }
+
+                initSelect2('#pharmacySelect');
+
+                if (selectedPharmacy) {
+                    select.val(selectedPharmacy);
+                    select.trigger('change.select2');
+                }
+                console.log('✅ Pharmacies chargées:', data ? data.length : 0);
+            },
+            error: function(xhr, status, error) {
+                console.error('❌ Erreur chargement pharmacies:', error);
+                select.empty().append('<option value=\"\">Erreur de chargement</option>');
+                select.prop('disabled', true);
+                initSelect2('#pharmacySelect');
+            }
+        });
     }
 
     // ============================================================ //
-    // 5. APPLIQUER LES FILTRES                                     //
+    // 5. APPLIQUER LES FILTRES (UNIQUE POINT DE REDIRECTION)       //
     // ============================================================ //
     function applyFilters() {
-        const country = \$('#countrySelect').val();
-        const city = \$('#citySelect').val();
-        const pharmacy = \$('#pharmacySelect').val();
-        
-        console.log('🔍 Application des filtres:', { country, city, pharmacy });
-        
-        let params = {
+        if (!acquireRedirectLock()) {
+            return;
+        }
+
+        const country = \$('#countrySelect').val() || '';
+        const city = \$('#citySelect').val() || '';
+        const pharmacy = \$('#pharmacySelect').val() || '';
+        const searchPharmacy = \$('#searchPharmacyInput').val() || '';
+
+        console.log('🔍 Application des filtres:', { country, city, pharmacy, searchPharmacy });
+
+        const params = {
             mode: currentMode,
-            country: country || '',
-            city: city || '',
-            pharmacy: pharmacy || ''
+            country: country,
+            city: city,
+            pharmacy: pharmacy
         };
-        
-        const searchPharmacy = \$('#searchPharmacyInput').val();
         if (searchPharmacy) {
             params.search_pharmacy = searchPharmacy;
         }
-        
+
         redirectTo(params);
     }
 
     function clearFilters() {
+        if (!acquireRedirectLock()) {
+            return;
+        }
         console.log('🧹 Effacement des filtres');
-        \$('#countrySelect').val('').trigger('change');
-        \$('#citySelect').val('').prop('disabled', true).trigger('change');
-        \$('#pharmacySelect').val('').prop('disabled', true).trigger('change');
-        \$('#searchPharmacyInput').val('');
-        \$('#pharmacySelector').removeClass('visible').hide();
-        
-        initSelect2('#countrySelect');
-        initSelect2('#citySelect');
-        initSelect2('#pharmacySelect');
-        
         redirectTo({ mode: currentMode, country: '', city: '', pharmacy: '' });
     }
 
     function redirectTo(params) {
         const url = new URL(window.location.href);
+        ['mode', 'country', 'city', 'pharmacy', 'search_pharmacy', 'page', 'filter_applied'].forEach(k => {
+            url.searchParams.delete(k);
+        });
         Object.keys(params).forEach(key => {
             if (params[key] && params[key] !== '') {
                 url.searchParams.set(key, params[key]);
-            } else {
-                url.searchParams.delete(key);
             }
         });
         console.log('🔄 Redirection vers:', url.toString());
-        window.location.href = url.toString();
+        window.location.replace(url.toString());
     }
 
     // ============================================================ //
-    // 6. ÉVÉNEMENTS                                                //
+    // 6. ÉVÉNEMENTS (aucun ne déclenche de redirection)             //
     // ============================================================ //
     \$('#countrySelect').on('change', function() {
+        if (isInitializing) return;
         const country = this.value;
-        console.log('🌍 Pays sélectionné:', country);
+        console.log('🌍 Pays changé:', country);
         if (country) {
             loadCities(country);
         } else {
@@ -2279,10 +2239,9 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
     });
 
     \$('#citySelect').on('change', function() {
+        if (isInitializing) return;
         const city = this.value;
-        console.log('🏙️ Ville sélectionnée:', city);
-        console.log('📌 Mode actuel:', currentMode);
-        
+        console.log('🏙️ Ville changée:', city);
         if (city && currentMode === 'product') {
             loadPharmacies(city);
         } else {
@@ -2292,25 +2251,25 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
         }
     });
 
-    // ✅ Événement sur le sélecteur de pharmacie
-    \$('#pharmacySelect').on('change', function() {
-        const pharmacyId = this.value;
-        console.log('🏪 Pharmacie sélectionnée:', pharmacyId);
-        if (pharmacyId) {
-            applyFilters();
-        }
+    // ✅ La sélection pharmacie NE FAIT RIEN
+    \$('#pharmacySelect').on('select2:select', function(e) {
+        console.log('🏪 Pharmacie sélectionnée (sans redirection):', e.params.data.id);
     });
 
+    // ✅ SEUL le bouton Appliquer déclenche la redirection
     \$('#applyFiltersBtn').on('click', function(e) {
         e.preventDefault();
+        e.stopPropagation();
         applyFilters();
     });
 
     \$('#clearFiltersBtn').on('click', function(e) {
         e.preventDefault();
+        e.stopPropagation();
         clearFilters();
     });
 
+    // Entrée dans le champ recherche = Appliquer
     \$('#searchPharmacyInput').on('keypress', function(e) {
         if (e.which === 13) {
             e.preventDefault();
@@ -2319,19 +2278,14 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
     });
 
     // ============================================================ //
-    // 7. PRODUIT SELECT2 INIT                                      //
+    // 7. PRODUIT SELECT2 (affichage modal, aucune redirection)      //
     // ============================================================ //
     ";
-        // line 1717
+        // line 1767
         if ((Twig\Extension\CoreExtension::length($this->env->getCharset(), ($context["products"] ?? null)) > 0)) {
-            // line 1718
+            // line 1768
             yield "    const productSelect = document.getElementById('productSelect');
     if (productSelect && typeof \$ !== 'undefined' && typeof \$.fn.select2 !== 'undefined') {
-        console.log('📦 Initialisation du select2 produit avec', ";
-            // line 1720
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(Twig\Extension\CoreExtension::length($this->env->getCharset(), ($context["products"] ?? null)), "html", null, true);
-            yield ", 'produits');
-        
         \$(productSelect).select2({
             theme: 'default',
             width: '100%',
@@ -2342,17 +2296,14 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                 if (!option.id) return option.text;
                 const el = option.element;
                 if (!el) return option.text;
-                
                 const name = el.getAttribute('data-name') || option.text;
                 const price = el.getAttribute('data-price') || 'Prix non défini';
                 const prescription = el.getAttribute('data-prescription') === 'true';
                 const form = el.getAttribute('data-form') || '';
                 const dosage = el.getAttribute('data-dosage') || '';
-                
                 let meta = [];
                 if (form) meta.push(form);
                 if (dosage) meta.push(dosage);
-                
                 return \$(`
                     <div class=\"product-info\">
                         <div>
@@ -2368,11 +2319,9 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                 if (!option.id) return option.text;
                 const el = option.element;
                 if (!el) return option.text;
-                
                 const name = el.getAttribute('data-name') || option.text;
                 const price = el.getAttribute('data-price') || '';
                 const prescription = el.getAttribute('data-prescription') === 'true';
-                
                 return \$(`
                     <div class=\"d-flex justify-content-between align-items-center w-100\">
                         <span><i class=\"fas fa-box me-2 text-primary\"></i> \${name}\${prescription ? ' <span class=\"badge bg-warning ms-1\"><i class=\"fas fa-prescription-bottle\"></i></span>' : ''}</span>
@@ -2381,96 +2330,88 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
                 `);
             }
         });
-        
-        console.log('✅ Product Select2 initialisé');
-        
+
         \$(productSelect).on('select2:select', function(e) {
             const data = e.params.data;
-            if (data && data.element) {
-                console.log('🖱️ Produit sélectionné:', data.text);
-                
-                const body = document.getElementById('productDetailBody');
-                const title = document.getElementById('productDetailTitle');
-                if (!body || !title) return;
-                
-                const product = {
-                    id: data.element.value,
-                    name: data.element.getAttribute('data-name') || data.text,
-                    category: data.element.getAttribute('data-category') || 'Non catégorisé',
-                    price: data.element.getAttribute('data-price') || 'Prix non défini',
-                    stock: parseInt(data.element.getAttribute('data-stock') || 0),
-                    prescription: data.element.getAttribute('data-prescription') === 'true',
-                    form: data.element.getAttribute('data-form') || '',
-                    dosage: data.element.getAttribute('data-dosage') || '',
-                    unit: data.element.getAttribute('data-unit') || '',
-                    description: data.element.getAttribute('data-description') || '',
-                    barcode: data.element.getAttribute('data-barcode') || ''
-                };
-                
-                title.textContent = product.name || 'Détail du produit';
-                const isInStock = product.stock > 0;
-                
-                body.innerHTML = `
-                    <div class=\"container-fluid p-0\">
-                        <div class=\"row\">
-                            <div class=\"col-md-7\">
-                                <div class=\"mb-3\">
-                                    <h6 class=\"text-muted\"><i class=\"fas fa-tag me-1\"></i> Catégorie</h6>
-                                    <p class=\"mb-0\">\${product.category || 'Non catégorisé'}</p>
-                                </div>
-                                <div class=\"row\">
-                                    <div class=\"col-md-6\">
-                                        <div class=\"mb-3\">
-                                            <h6 class=\"text-muted\"><i class=\"fas fa-capsules me-1\"></i> Forme</h6>
-                                            <p class=\"mb-0\">\${product.form || 'Non spécifiée'}</p>
-                                        </div>
-                                    </div>
-                                    <div class=\"col-md-6\">
-                                        <div class=\"mb-3\">
-                                            <h6 class=\"text-muted\"><i class=\"fas fa-weight me-1\"></i> Dosage</h6>
-                                            <p class=\"mb-0\">\${product.dosage || 'Non spécifié'}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                \${product.unit ? `<div class=\"mb-3\"><h6 class=\"text-muted\"><i class=\"fas fa-ruler me-1\"></i> Unité</h6><p class=\"mb-0\">\${product.unit}</p></div>` : ''}
-                                \${product.description ? `<div class=\"mb-3\"><h6 class=\"text-muted\"><i class=\"fas fa-align-left me-1\"></i> Description</h6><p class=\"mb-0\">\${product.description}</p></div>` : ''}
-                                \${product.barcode ? `<div class=\"mb-3\"><h6 class=\"text-muted\"><i class=\"fas fa-barcode me-1\"></i> Code-barres</h6><p class=\"mb-0\" style=\"font-family:monospace;\">\${product.barcode}</p></div>` : ''}
+            if (!data || !data.element) return;
+            const el = data.element;
+            const body = document.getElementById('productDetailBody');
+            const title = document.getElementById('productDetailTitle');
+            if (!body || !title) return;
+
+            const product = {
+                name: el.getAttribute('data-name') || data.text,
+                category: el.getAttribute('data-category') || 'Non catégorisé',
+                price: el.getAttribute('data-price') || 'Prix non défini',
+                stock: parseInt(el.getAttribute('data-stock') || '0', 10),
+                prescription: el.getAttribute('data-prescription') === 'true',
+                form: el.getAttribute('data-form') || '',
+                dosage: el.getAttribute('data-dosage') || '',
+                unit: el.getAttribute('data-unit') || '',
+                description: el.getAttribute('data-description') || '',
+                barcode: el.getAttribute('data-barcode') || ''
+            };
+            title.textContent = product.name || 'Détail du produit';
+            const isInStock = product.stock > 0;
+            body.innerHTML = `
+                <div class=\"container-fluid p-0\">
+                    <div class=\"row\">
+                        <div class=\"col-md-7\">
+                            <div class=\"mb-3\">
+                                <h6 class=\"text-muted\"><i class=\"fas fa-tag me-1\"></i> Catégorie</h6>
+                                <p class=\"mb-0\">\${product.category || 'Non catégorisé'}</p>
                             </div>
-                            <div class=\"col-md-5\">
-                                <div class=\"card bg-light p-3\">
+                            <div class=\"row\">
+                                <div class=\"col-md-6\">
                                     <div class=\"mb-3\">
-                                        <h6 class=\"text-muted\">Prix</h6>
-                                        <p class=\"h3 text-primary mb-0\">\${product.price}</p>
+                                        <h6 class=\"text-muted\"><i class=\"fas fa-capsules me-1\"></i> Forme</h6>
+                                        <p class=\"mb-0\">\${product.form || 'Non spécifiée'}</p>
                                     </div>
-                                    <div class=\"mb-3\">
-                                        <h6 class=\"text-muted\">Disponibilité</h6>
-                                        <span class=\"product-status \${isInStock ? 'in-stock' : 'out-of-stock'}\">
-                                            <i class=\"fas \${isInStock ? 'fa-check-circle' : 'fa-times-circle'}\"></i>
-                                            \${isInStock ? `Disponible\${product.stock > 0 ? ` (\${product.stock} en stock)` : ''}` : 'Non disponible'}
-                                        </span>
-                                    </div>
-                                    \${product.prescription ? `
-                                        <div>
-                                            <h6 class=\"text-muted\">Prescription</h6>
-                                            <span class=\"prescription-badge\"><i class=\"fas fa-prescription-bottle\"></i> Ordonnance requise</span>
-                                        </div>
-                                    ` : ''}
                                 </div>
+                                <div class=\"col-md-6\">
+                                    <div class=\"mb-3\">
+                                        <h6 class=\"text-muted\"><i class=\"fas fa-weight me-1\"></i> Dosage</h6>
+                                        <p class=\"mb-0\">\${product.dosage || 'Non spécifié'}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            \${product.unit ? `<div class=\"mb-3\"><h6 class=\"text-muted\"><i class=\"fas fa-ruler me-1\"></i> Unité</h6><p class=\"mb-0\">\${product.unit}</p></div>` : ''}
+                            \${product.description ? `<div class=\"mb-3\"><h6 class=\"text-muted\"><i class=\"fas fa-align-left me-1\"></i> Description</h6><p class=\"mb-0\">\${product.description}</p></div>` : ''}
+                            \${product.barcode ? `<div class=\"mb-3\"><h6 class=\"text-muted\"><i class=\"fas fa-barcode me-1\"></i> Code-barres</h6><p class=\"mb-0\" style=\"font-family:monospace;\">\${product.barcode}</p></div>` : ''}
+                        </div>
+                        <div class=\"col-md-5\">
+                            <div class=\"card bg-light p-3\">
+                                <div class=\"mb-3\">
+                                    <h6 class=\"text-muted\">Prix</h6>
+                                    <p class=\"h3 text-primary mb-0\">\${product.price}</p>
+                                </div>
+                                <div class=\"mb-3\">
+                                    <h6 class=\"text-muted\">Disponibilité</h6>
+                                    <span class=\"product-status \${isInStock ? 'in-stock' : 'out-of-stock'}\">
+                                        <i class=\"fas \${isInStock ? 'fa-check-circle' : 'fa-times-circle'}\"></i>
+                                        \${isInStock ? `Disponible\${product.stock > 0 ? ` (\${product.stock} en stock)` : ''}` : 'Non disponible'}
+                                    </span>
+                                </div>
+                                \${product.prescription ? `
+                                    <div>
+                                        <h6 class=\"text-muted\">Prescription</h6>
+                                        <span class=\"prescription-badge\"><i class=\"fas fa-prescription-bottle\"></i> Ordonnance requise</span>
+                                    </div>
+                                ` : ''}
                             </div>
                         </div>
                     </div>
-                `;
-                
-                new bootstrap.Modal(document.getElementById('productDetailModal')).show();
-            }
+                </div>
+            `;
+            new bootstrap.Modal(document.getElementById('productDetailModal')).show();
         });
     }
     ";
         }
-        // line 1856
+        // line 1891
         yield "
     // ============================================================ //
-    // 8. INITIALISATION                                            //
+    // 8. INITIALISATION                                             //
     // ============================================================ //
     initSelect2('#countrySelect');
     initSelect2('#citySelect');
@@ -2478,21 +2419,16 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
     loadCountries();
 
     if (currentMode === 'product' && selectedCity) {
-        console.log('🔄 Mode product avec ville pré-sélectionnée:', selectedCity);
         \$('#pharmacySelector').addClass('visible').show();
-        if (!selectedPharmacy) {
-            loadPharmacies(selectedCity);
-        } else {
-            // Si une pharmacie est déjà sélectionnée, on la met en valeur
-            setTimeout(function() {
-                \$('#pharmacySelect').val(selectedPharmacy).trigger('change');
-                console.log('✅ Pharmacie pré-sélectionnée:', selectedPharmacy);
-            }, 600);
-        }
     } else {
         \$('#pharmacySelector').removeClass('visible').hide();
-        console.log('ℹ️ Mode pharmacy ou pas de ville sélectionnée');
     }
+
+    setTimeout(function() {
+        isInitializing = false;
+        releaseRedirectLock();
+        console.log('✅ Événements change autorisés');
+    }, 1500);
 
     console.log('=== ✅ INITIALISATION TERMINÉE ===');
 });
@@ -2522,7 +2458,7 @@ array_key_exists("searchPharmacy", $context)) ? (Twig\Extension\CoreExtension::d
      */
     public function getDebugInfo(): array
     {
-        return array (  2471 => 1856,  2332 => 1720,  2328 => 1718,  2326 => 1717,  2041 => 1435,  2037 => 1434,  2033 => 1433,  2029 => 1432,  2019 => 1425,  2012 => 1424,  1988 => 1403,  1985 => 1402,  1977 => 1396,  1969 => 1391,  1963 => 1387,  1961 => 1386,  1957 => 1384,  1950 => 1379,  1946 => 1377,  1939 => 1375,  1932 => 1374,  1927 => 1373,  1923 => 1372,  1919 => 1371,  1915 => 1370,  1911 => 1369,  1907 => 1368,  1903 => 1367,  1899 => 1366,  1895 => 1365,  1891 => 1364,  1887 => 1363,  1883 => 1362,  1878 => 1361,  1874 => 1360,  1870 => 1358,  1868 => 1357,  1862 => 1354,  1857 => 1351,  1853 => 1348,  1849 => 1346,  1844 => 1343,  1842 => 1341,  1841 => 1340,  1840 => 1339,  1839 => 1338,  1838 => 1337,  1837 => 1336,  1836 => 1334,  1832 => 1332,  1829 => 1331,  1824 => 1328,  1822 => 1326,  1821 => 1325,  1820 => 1324,  1819 => 1323,  1818 => 1322,  1817 => 1321,  1816 => 1319,  1812 => 1318,  1809 => 1317,  1806 => 1316,  1801 => 1313,  1799 => 1311,  1798 => 1310,  1797 => 1309,  1796 => 1308,  1795 => 1307,  1794 => 1306,  1793 => 1304,  1789 => 1303,  1786 => 1302,  1783 => 1301,  1778 => 1298,  1776 => 1296,  1775 => 1295,  1774 => 1294,  1773 => 1293,  1772 => 1292,  1771 => 1291,  1770 => 1289,  1766 => 1288,  1763 => 1287,  1757 => 1286,  1752 => 1285,  1747 => 1284,  1744 => 1283,  1742 => 1282,  1738 => 1280,  1735 => 1279,  1733 => 1278,  1729 => 1276,  1725 => 1274,  1721 => 1272,  1719 => 1271,  1710 => 1264,  1708 => 1263,  1707 => 1262,  1706 => 1261,  1705 => 1259,  1691 => 1248,  1682 => 1242,  1674 => 1236,  1671 => 1235,  1656 => 1233,  1651 => 1232,  1649 => 1231,  1640 => 1224,  1637 => 1223,  1628 => 1220,  1623 => 1219,  1618 => 1218,  1609 => 1217,  1600 => 1216,  1595 => 1215,  1593 => 1214,  1583 => 1207,  1579 => 1206,  1575 => 1205,  1570 => 1202,  1563 => 1196,  1561 => 1195,  1560 => 1194,  1559 => 1192,  1555 => 1190,  1548 => 1185,  1546 => 1184,  1540 => 1181,  1532 => 1179,  1526 => 1178,  1523 => 1177,  1520 => 1176,  1517 => 1175,  1512 => 1174,  1509 => 1173,  1506 => 1172,  1503 => 1171,  1500 => 1170,  1497 => 1169,  1494 => 1168,  1489 => 1165,  1484 => 1163,  1476 => 1157,  1474 => 1156,  1471 => 1155,  1469 => 1154,  1467 => 1153,  1465 => 1152,  1461 => 1150,  1453 => 1144,  1449 => 1142,  1444 => 1139,  1436 => 1135,  1430 => 1131,  1428 => 1130,  1427 => 1129,  1425 => 1127,  1423 => 1126,  1415 => 1120,  1411 => 1118,  1405 => 1116,  1403 => 1115,  1397 => 1111,  1393 => 1109,  1385 => 1106,  1382 => 1105,  1378 => 1103,  1372 => 1099,  1370 => 1098,  1369 => 1097,  1368 => 1096,  1367 => 1095,  1365 => 1093,  1363 => 1092,  1360 => 1091,  1354 => 1089,  1352 => 1088,  1351 => 1087,  1350 => 1086,  1349 => 1085,  1347 => 1083,  1343 => 1081,  1340 => 1080,  1338 => 1079,  1335 => 1078,  1326 => 1075,  1321 => 1074,  1319 => 1073,  1318 => 1072,  1317 => 1071,  1316 => 1070,  1314 => 1068,  1310 => 1067,  1307 => 1066,  1304 => 1065,  1300 => 1063,  1298 => 1062,  1295 => 1061,  1293 => 1060,  1292 => 1058,  1291 => 1057,  1289 => 1055,  1287 => 1054,  1284 => 1053,  1281 => 1052,  1279 => 1051,  1276 => 1050,  1272 => 1048,  1266 => 1044,  1264 => 1043,  1263 => 1042,  1262 => 1041,  1261 => 1040,  1259 => 1038,  1257 => 1037,  1254 => 1036,  1251 => 1035,  1247 => 1032,  1234 => 1024,  1232 => 1023,  1231 => 1022,  1230 => 1021,  1229 => 1019,  1224 => 1016,  1222 => 1015,  1221 => 1014,  1220 => 1013,  1219 => 1012,  1218 => 1010,  1214 => 1008,  1207 => 1005,  1201 => 1004,  1198 => 1003,  1193 => 1002,  1191 => 1001,  1188 => 1000,  1186 => 999,  1180 => 995,  1174 => 992,  1171 => 991,  1169 => 990,  1162 => 988,  1157 => 986,  1149 => 980,  1145 => 979,  1137 => 974,  1131 => 971,  1127 => 969,  1124 => 968,  1122 => 967,  1120 => 966,  1117 => 965,  1115 => 964,  1114 => 963,  1113 => 962,  1112 => 961,  1110 => 960,  1108 => 959,  1105 => 958,  1103 => 957,  1101 => 956,  1099 => 955,  1097 => 954,  1094 => 953,  1086 => 944,  1083 => 943,  1074 => 940,  1065 => 939,  1060 => 938,  1058 => 937,  1051 => 935,  1039 => 929,  1026 => 917,  1020 => 914,  1012 => 908,  1009 => 907,  986 => 886,  982 => 884,  973 => 875,  969 => 874,  962 => 870,  958 => 869,  949 => 863,  943 => 860,  938 => 858,  934 => 857,  929 => 854,  922 => 853,  72 => 7,  65 => 6,  54 => 4,  43 => 2,);
+        return array (  2412 => 1891,  2287 => 1768,  2285 => 1767,  2003 => 1488,  1999 => 1487,  1995 => 1486,  1991 => 1485,  1956 => 1453,  1949 => 1452,  1925 => 1431,  1922 => 1430,  1914 => 1424,  1906 => 1419,  1900 => 1415,  1898 => 1414,  1894 => 1412,  1887 => 1407,  1883 => 1405,  1876 => 1403,  1869 => 1402,  1864 => 1401,  1860 => 1400,  1856 => 1399,  1852 => 1398,  1848 => 1397,  1844 => 1396,  1840 => 1395,  1836 => 1394,  1832 => 1393,  1828 => 1392,  1824 => 1391,  1820 => 1390,  1815 => 1389,  1811 => 1388,  1807 => 1386,  1805 => 1385,  1799 => 1382,  1792 => 1377,  1788 => 1375,  1783 => 1372,  1781 => 1370,  1780 => 1369,  1779 => 1368,  1778 => 1367,  1777 => 1366,  1776 => 1365,  1775 => 1363,  1771 => 1361,  1768 => 1360,  1763 => 1357,  1761 => 1355,  1760 => 1354,  1759 => 1353,  1758 => 1352,  1757 => 1351,  1756 => 1350,  1755 => 1348,  1751 => 1347,  1748 => 1346,  1745 => 1345,  1740 => 1342,  1738 => 1340,  1737 => 1339,  1736 => 1338,  1735 => 1337,  1734 => 1336,  1733 => 1335,  1732 => 1333,  1728 => 1332,  1725 => 1331,  1722 => 1330,  1717 => 1327,  1715 => 1325,  1714 => 1324,  1713 => 1323,  1712 => 1322,  1711 => 1321,  1710 => 1320,  1709 => 1318,  1705 => 1317,  1702 => 1316,  1696 => 1315,  1691 => 1314,  1686 => 1313,  1683 => 1312,  1681 => 1311,  1677 => 1309,  1674 => 1308,  1672 => 1307,  1668 => 1305,  1664 => 1303,  1660 => 1301,  1658 => 1300,  1650 => 1294,  1648 => 1293,  1647 => 1292,  1646 => 1291,  1645 => 1289,  1639 => 1285,  1628 => 1276,  1619 => 1270,  1611 => 1264,  1608 => 1263,  1593 => 1261,  1588 => 1260,  1586 => 1259,  1577 => 1252,  1575 => 1250,  1574 => 1249,  1573 => 1248,  1563 => 1241,  1559 => 1240,  1555 => 1239,  1550 => 1236,  1543 => 1230,  1541 => 1229,  1540 => 1228,  1539 => 1226,  1535 => 1224,  1528 => 1219,  1522 => 1216,  1514 => 1214,  1508 => 1213,  1505 => 1212,  1502 => 1211,  1499 => 1210,  1494 => 1209,  1491 => 1208,  1488 => 1207,  1485 => 1206,  1482 => 1205,  1479 => 1204,  1477 => 1203,  1472 => 1201,  1467 => 1199,  1459 => 1193,  1456 => 1192,  1452 => 1190,  1444 => 1184,  1440 => 1182,  1435 => 1179,  1427 => 1175,  1421 => 1171,  1419 => 1170,  1418 => 1169,  1416 => 1167,  1414 => 1166,  1406 => 1160,  1402 => 1158,  1396 => 1156,  1394 => 1155,  1388 => 1151,  1384 => 1149,  1376 => 1146,  1373 => 1145,  1369 => 1143,  1363 => 1139,  1361 => 1138,  1360 => 1137,  1359 => 1136,  1358 => 1135,  1356 => 1133,  1354 => 1132,  1351 => 1131,  1345 => 1129,  1343 => 1128,  1342 => 1127,  1341 => 1126,  1340 => 1125,  1338 => 1123,  1334 => 1121,  1331 => 1120,  1329 => 1119,  1326 => 1118,  1317 => 1115,  1312 => 1114,  1310 => 1113,  1309 => 1112,  1308 => 1111,  1307 => 1110,  1305 => 1108,  1301 => 1107,  1298 => 1106,  1295 => 1105,  1291 => 1103,  1289 => 1102,  1286 => 1101,  1284 => 1100,  1283 => 1098,  1282 => 1097,  1280 => 1095,  1278 => 1094,  1275 => 1093,  1272 => 1092,  1270 => 1091,  1267 => 1090,  1263 => 1088,  1257 => 1084,  1255 => 1083,  1254 => 1082,  1253 => 1081,  1252 => 1080,  1250 => 1078,  1248 => 1077,  1245 => 1076,  1243 => 1075,  1239 => 1073,  1226 => 1065,  1224 => 1064,  1223 => 1063,  1222 => 1062,  1221 => 1060,  1216 => 1057,  1214 => 1056,  1213 => 1055,  1212 => 1054,  1211 => 1053,  1210 => 1051,  1206 => 1049,  1199 => 1046,  1193 => 1045,  1190 => 1044,  1185 => 1043,  1183 => 1042,  1180 => 1041,  1178 => 1040,  1172 => 1036,  1166 => 1033,  1163 => 1032,  1161 => 1031,  1154 => 1029,  1149 => 1027,  1141 => 1021,  1137 => 1020,  1129 => 1015,  1123 => 1012,  1119 => 1010,  1116 => 1009,  1114 => 1008,  1111 => 1007,  1109 => 1006,  1108 => 1005,  1107 => 1004,  1106 => 1003,  1104 => 1002,  1101 => 1001,  1099 => 1000,  1096 => 999,  1093 => 995,  1091 => 993,  1090 => 992,  1089 => 991,  1088 => 990,  1087 => 989,  1086 => 988,  1085 => 987,  1076 => 978,  1072 => 977,  1065 => 973,  1061 => 972,  1052 => 966,  1046 => 963,  1041 => 961,  1037 => 960,  1032 => 957,  1025 => 956,  72 => 7,  65 => 6,  54 => 4,  43 => 2,);
     }
 
     public function getSourceContext(): Source
