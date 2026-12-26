@@ -45,7 +45,7 @@ class CartController extends AbstractController
     {
         /** @var Customer|null $customer */
         $customer = $this->getUser();
-        
+
         if (!$customer) {
             return $this->redirectToRoute('marketplace_login');
         }
@@ -67,24 +67,41 @@ class CartController extends AbstractController
         foreach ($items as $item) {
             $product = $item->getProduct();
             $promotionInfo = $this->promotionCalculator->getBestProductPromotion($product);
-            
+
             $itemPrice = $promotionInfo['final_price'];
             $itemTotal = $itemPrice * $item->getQuantity();
             $itemDiscount = ($promotionInfo['original_price'] - $itemPrice) * $item->getQuantity();
-            
+
+            // ✅ Aplatir les données pour JSON (pas d'entités Doctrine)
+            $promotionData = [
+                'has_promotion' => $promotionInfo['has_promotion'] ?? false,
+                'promotion_name' => $promotionInfo['promotion']['name'] ?? null,
+                'original_price' => $promotionInfo['original_price'],
+                'final_price' => $promotionInfo['final_price'],
+                'discount_percentage' => $promotionInfo['discount_percentage'] ?? 0,
+            ];
+
             $cartItems[] = [
                 'id' => $item->getId(),
-                'product' => $product,
+                // ✅ Produit aplati
+                'product' => [
+                    'id' => $product->getId(),
+                    'name' => $product->getName(),
+                    'unit' => $product->getUnit(),
+                    'image' => $product->getImage(),
+                ],
+                'productName' => $product->getName(),
+                'productUnit' => $product->getUnit(),
                 'quantity' => $item->getQuantity(),
                 'notes' => $item->getNotes(),
                 'unit_price' => $promotionInfo['original_price'],
                 'discounted_price' => $itemPrice,
                 'total' => $itemTotal,
                 'discount' => $itemDiscount,
-                'promotion' => $promotionInfo,
+                'promotion' => $promotionData,
                 'image' => $product->getImage() ? '/uploads/products/' . $product->getImage() : null
             ];
-            
+
             $subtotal += $promotionInfo['original_price'] * $item->getQuantity();
             $totalDiscount += $itemDiscount;
             $grandTotal += $itemTotal;
@@ -106,7 +123,7 @@ class CartController extends AbstractController
     {
         /** @var Customer|null $customer */
         $customer = $this->getUser();
-        
+
         if (!$customer) {
             return $this->json(['success' => false, 'error' => 'Non authentifié'], 401);
         }
@@ -170,7 +187,7 @@ class CartController extends AbstractController
     {
         /** @var Customer|null $customer */
         $customer = $this->getUser();
-        
+
         if (!$customer) {
             return $this->json(['success' => false, 'error' => 'Non authentifié'], 401);
         }
@@ -207,7 +224,7 @@ class CartController extends AbstractController
             $itemPrice = $promotionInfo['final_price'];
             $itemTotal = $itemPrice * $item->getQuantity();
             $itemDiscount = ($promotionInfo['original_price'] - $itemPrice) * $item->getQuantity();
-            
+
             $subtotal += $promotionInfo['original_price'] * $item->getQuantity();
             $totalDiscount += $itemDiscount;
             $grandTotal += $itemTotal;
@@ -228,7 +245,7 @@ class CartController extends AbstractController
     {
         /** @var Customer|null $customer */
         $customer = $this->getUser();
-        
+
         if (!$customer) {
             return $this->json(['success' => false, 'error' => 'Non authentifié'], 401);
         }
@@ -255,7 +272,7 @@ class CartController extends AbstractController
     {
         /** @var Customer|null $customer */
         $customer = $this->getUser();
-        
+
         if (!$customer) {
             return $this->json(['success' => false, 'error' => 'Non authentifié'], 401);
         }
@@ -280,13 +297,13 @@ class CartController extends AbstractController
     {
         /** @var Customer|null $customer */
         $customer = $this->getUser();
-        
+
         if (!$customer) {
             return $this->json(['success' => false, 'error' => 'Non authentifié'], 401);
         }
 
         $data = json_decode($request->getContent(), true);
-        
+
         $phone = $data['phone'] ?? null;
         $email = $data['email'] ?? $customer->getEmail();
         $address = $data['address'] ?? null;
@@ -329,9 +346,9 @@ class CartController extends AbstractController
                 'order_id' => $order->getId()
             ], 0);
 
-            // ✅ CORRECTION : Montant en FCFA (pas de multiplication)
+            // ✅ Montant en FCFA (pas de multiplication)
             $amount = (int) $order->getGrandTotal();
-            
+
             $this->logger->info('💰 Préparation paiement FedaPay', [
                 'order_id' => $order->getId(),
                 'order_number' => $order->getOrderNumber(),
@@ -396,7 +413,7 @@ class CartController extends AbstractController
         if ($orderId) {
             try {
                 $order = $this->entityManager->getRepository(Order::class)->find($orderId);
-                
+
                 if ($order) {
                     $this->logger->info('✅ Commande trouvée', [
                         'order_id' => $orderId,
@@ -409,7 +426,7 @@ class CartController extends AbstractController
                     if ($transactionId) {
                         try {
                             $transaction = $this->fedaPayService->verifyPayment($transactionId);
-                            
+
                             $this->logger->info('🔍 Transaction vérifiée', [
                                 'transaction_id' => $transactionId,
                                 'status' => $transaction['status'] ?? 'unknown'
@@ -419,7 +436,7 @@ class CartController extends AbstractController
                                 // ✅ Mettre à jour le statut de paiement
                                 $order->setPaymentStatus('paid');
                                 $order->setAmountPaid((string) $order->getGrandTotal());
-                                
+
                                 // ✅ Récupérer le Super Admin pour la déduction de stock
                                 $superAdmin = $this->entityManager
                                     ->getRepository(User::class)
@@ -434,14 +451,14 @@ class CartController extends AbstractController
                                 if ($superAdmin) {
                                     $stockResult = $this->orderService->deductStockForOrder($order, $superAdmin);
                                     $stockIssues = $stockResult['stock_issues'] ?? [];
-                                    
+
                                     if ($stockResult['has_stock_issues']) {
                                         $order->setStatus(Order::STATUS_PENDING);
                                         $order->setNotes(($order->getNotes() ?? '') . "\n⚠️ Produits en rupture de stock.");
                                     } else {
                                         $order->setStatus(Order::STATUS_PROCESSING);
                                     }
-                                    
+
                                     $this->logger->info('📦 Résultat de la déduction de stock', [
                                         'order_id' => $orderId,
                                         'has_stock_issues' => $stockResult['has_stock_issues'],
@@ -456,7 +473,7 @@ class CartController extends AbstractController
 
                                 $this->entityManager->flush();
                                 $paymentSuccess = true;
-                                
+
                                 $this->logger->info('✅ Paiement approuvé pour la commande', [
                                     'order_id' => $orderId,
                                     'transaction_id' => $transactionId,
@@ -480,7 +497,7 @@ class CartController extends AbstractController
                             // ✅ Mettre à jour le statut de paiement
                             $order->setPaymentStatus('paid');
                             $order->setAmountPaid((string) $order->getGrandTotal());
-                            
+
                             // ✅ Récupérer le Super Admin pour la déduction de stock
                             $superAdmin = $this->entityManager
                                 ->getRepository(User::class)
@@ -495,7 +512,7 @@ class CartController extends AbstractController
                             if ($superAdmin) {
                                 $stockResult = $this->orderService->deductStockForOrder($order, $superAdmin);
                                 $stockIssues = $stockResult['stock_issues'] ?? [];
-                                
+
                                 if ($stockResult['has_stock_issues']) {
                                     $order->setStatus(Order::STATUS_PENDING);
                                     $order->setNotes(($order->getNotes() ?? '') . "\n⚠️ Produits en rupture de stock.");
@@ -508,7 +525,7 @@ class CartController extends AbstractController
 
                             $this->entityManager->flush();
                             $paymentSuccess = true;
-                            
+
                             $this->logger->info('✅ Paiement approuvé par statut', [
                                 'order_id' => $orderId,
                                 'status' => $status,
@@ -516,12 +533,12 @@ class CartController extends AbstractController
                                 'order_status' => $order->getStatus(),
                                 'stock_issues_count' => count($stockIssues)
                             ]);
-                            
+
                             // ✅ ENVOI DES EMAILS UNIQUEMENT ICI (paiement confirmé)
                             $this->sendPaymentConfirmation($order, $stockIssues);
                         }
                     }
-                    
+
                     // ✅ REDIRECTION VERS LE DÉTAIL DE LA COMMANDE
                     return $this->redirectToRoute('marketplace_order_detail', [
                         'id' => $orderId,
@@ -542,7 +559,7 @@ class CartController extends AbstractController
                 'transaction_id' => $transactionId
             ]);
         }
-        
+
         return $this->redirectToRoute('marketplace_orders');
     }
 
@@ -550,7 +567,7 @@ class CartController extends AbstractController
     public function paymentStatus(?string $transaction_id, Request $request): Response
     {
         $orderId = $request->query->get('order_id');
-        
+
         // ✅ Si on a un order_id, rediriger vers le détail de la commande
         if ($orderId) {
             try {
@@ -563,7 +580,7 @@ class CartController extends AbstractController
                             if (isset($transaction['status']) && $transaction['status'] === 'approved') {
                                 $order->setPaymentStatus('paid');
                                 $order->setAmountPaid((string) $order->getGrandTotal());
-                                
+
                                 // ✅ Récupérer le Super Admin
                                 $superAdmin = $this->entityManager
                                     ->getRepository(User::class)
@@ -578,7 +595,7 @@ class CartController extends AbstractController
                                 if ($superAdmin) {
                                     $stockResult = $this->orderService->deductStockForOrder($order, $superAdmin);
                                     $stockIssues = $stockResult['stock_issues'] ?? [];
-                                    
+
                                     if ($stockResult['has_stock_issues']) {
                                         $order->setStatus(Order::STATUS_PENDING);
                                     } else {
@@ -587,9 +604,9 @@ class CartController extends AbstractController
                                 } else {
                                     $order->setStatus(Order::STATUS_PENDING);
                                 }
-                                
+
                                 $this->entityManager->flush();
-                                
+
                                 // ✅ ENVOI DES EMAILS
                                 $this->sendPaymentConfirmation($order, $stockIssues);
                             }
@@ -600,7 +617,7 @@ class CartController extends AbstractController
                             ]);
                         }
                     }
-                    
+
                     // ✅ Rediriger vers le détail de la commande
                     return $this->redirectToRoute('marketplace_order_detail', [
                         'id' => $orderId,
@@ -614,7 +631,7 @@ class CartController extends AbstractController
                 ]);
             }
         }
-        
+
         // ✅ Fallback vers la liste des commandes
         return $this->redirectToRoute('marketplace_orders');
     }
@@ -623,7 +640,7 @@ class CartController extends AbstractController
      * Envoie un email de confirmation de paiement au client et au super admin
      * ✅ Appelé UNIQUEMENT quand le paiement est confirmé
      * ✅ 2 emails différents : un pour le client, un pour le super admin
-     * 
+     *
      * @param Order $order La commande
      * @param array $stockIssues Liste des produits en rupture de stock
      */
@@ -700,7 +717,7 @@ class CartController extends AbstractController
                     'order' => $order,
                     'payment_confirmed' => true,
                     'is_admin' => true,
-                    'stockIssues' => $stockIssues, // ✅ Passage des problèmes de stock
+                    'stockIssues' => $stockIssues,
                     'appName' => $_ENV['APP_NAME'] ?? 'HMA Market',
                     'appUrl' => $_ENV['APP_URL'] ?? 'http://localhost:8000'
                 ]);
@@ -755,7 +772,7 @@ class CartController extends AbstractController
                 ->setMaxResults(1)
                 ->getQuery()
                 ->getOneOrNullResult();
-            
+
             if ($superAdmin && $superAdmin->getEmail()) {
                 $this->logger->info('✅ Super admin trouvé en base de données', [
                     'email' => $superAdmin->getEmail()
@@ -767,13 +784,13 @@ class CartController extends AbstractController
                 'error' => $e->getMessage()
             ]);
         }
-        
+
         // 2. Fallback sur .env
         $email = $_ENV['SUPER_ADMIN_EMAIL'] ?? $_ENV['ADMIN_EMAIL'] ?? 'admin@hma-marketplace.com';
         $this->logger->info('📧 Utilisation de l\'email super admin depuis .env', [
             'email' => $email
         ]);
-        
+
         return $email;
     }
 }

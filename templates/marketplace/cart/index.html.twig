@@ -1466,18 +1466,19 @@ document.addEventListener('DOMContentLoaded', function() {
         console.error('❌ Checkout button not found');
     }
 
-    // ==================== SHOW CHECKOUT MODAL ====================
+        // ==================== SHOW CHECKOUT MODAL ====================
     function showCheckoutModal() {
         console.log('🔄 showCheckoutModal called');
         var modalElement = document.getElementById('checkoutModal');
         var modal = new bootstrap.Modal(modalElement);
         var summary = document.getElementById('orderSummary');
-        
+
         var html = '';
         cart.items.forEach(function(item) {
+            // ✅ Utiliser item.productName au lieu de item.product.name
             html += `
                 <div class="order-summary-item">
-                    <span>${item.product.name} <span class="text-muted small">x${item.quantity}</span></span>
+                    <span>${item.productName} <span class="text-muted small">x${item.quantity}</span></span>
                     <span>${(item.discounted_price * item.quantity).toLocaleString('fr-FR')} FCFA</span>
                 </div>
             `;
@@ -1489,7 +1490,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         `;
         summary.innerHTML = html;
-        
+
         modal.show();
         console.log('✅ Checkout modal shown');
     }
