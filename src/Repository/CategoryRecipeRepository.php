@@ -24,7 +24,7 @@ class CategoryRecipeRepository extends ServiceEntityRepository
 
     public function countActive(HmaService $hmaService): int
     {
-        return $this->createQueryBuilder('c')
+        return (int) $this->createQueryBuilder('c')
             ->select('COUNT(c.id)')
             ->andWhere('c.hma_service = :service')
             ->setParameter('service', $hmaService)
@@ -38,7 +38,7 @@ class CategoryRecipeRepository extends ServiceEntityRepository
 
     public function countSubscriptionInactive(HmaService $hmaService): int
     {
-        return $this->createQueryBuilder('c')
+        return (int) $this->createQueryBuilder('c')
             ->select('COUNT(c.id)')
             ->andWhere('c.hma_service = :service')
             ->setParameter('service', $hmaService)
@@ -50,7 +50,7 @@ class CategoryRecipeRepository extends ServiceEntityRepository
 
     public function countSubscriptionActive(HmaService $hmaService): int
     {
-        return $this->createQueryBuilder('c')
+        return (int) $this->createQueryBuilder('c')
             ->select('COUNT(c.id)')
             ->andWhere('c.hma_service = :service')
             ->setParameter('service', $hmaService)
@@ -171,8 +171,8 @@ class CategoryRecipeRepository extends ServiceEntityRepository
     private function buildCategoryNode(CategoryRecipe $category): array
     {
         $node = [
-            'id' => $category->getId(),
-            'name' => $category->getName(),
+            'id' => (int) $category->getId(),                    // ✅ cast en int
+            'name' => $category->getName() ?? '',                // ✅ fallback string
             'recipeCount' => $this->countRecipesInCategoryHierarchy($category),
             'level' => $category->getHierarchyLevel(),
             'isParent' => $category->getChildren()->count() > 0,
@@ -193,26 +193,41 @@ class CategoryRecipeRepository extends ServiceEntityRepository
      */
     private function countRecipesInCategoryHierarchy(CategoryRecipe $category): int
     {
+        $ids = $this->getCategoryIdsRecursive($category);
+        if (empty($ids)) {
+            return 0;
+        }
+
         $qb = $this->getEntityManager()->createQueryBuilder();
         $qb->select('COUNT(r.id)')
             ->from('App\Entity\Recipe', 'r')
             ->join('r.category', 'c')
-            ->where($qb->expr()->in('c.id', $this->getCategoryIdsRecursive($category)));
+            ->where($qb->expr()->in('c.id', $ids));
 
         return (int) $qb->getQuery()->getSingleScalarResult();
     }
 
     /**
      * Récupère récursivement tous les IDs d'une catégorie et de ses descendants
+     *
+     * @return int[]
      */
     private function getCategoryIdsRecursive(CategoryRecipe $category): array
     {
-        $ids = [$category->getId()];
+        $ids = [];
+
+        // ✅ Ne pas ajouter null
+        $categoryId = $category->getId();
+        if ($categoryId !== null) {
+            $ids[] = $categoryId;
+        }
+
         foreach ($category->getChildren() as $child) {
             if ($child->isActive()) {
                 $ids = array_merge($ids, $this->getCategoryIdsRecursive($child));
             }
         }
+
         return $ids;
     }
 
@@ -235,17 +250,23 @@ class CategoryRecipeRepository extends ServiceEntityRepository
         // Organiser les catégories par parent
         $grouped = [];
         foreach ($categories as $category) {
-            $parentId = $category->getParent() ? $category->getParent()->getId() : null;
-            if (!isset($grouped[$parentId])) {
-                $grouped[$parentId] = [];
+            $categoryId = $category->getId();
+            if ($categoryId === null) {
+                continue;
             }
-            $grouped[$parentId][] = $category;
+
+            $parentId = $category->getParent() ? $category->getParent()->getId() : null;
+            $key = $parentId ?? 'root'; // ✅ clé string pour éviter null
+            if (!isset($grouped[$key])) {
+                $grouped[$key] = [];
+            }
+            $grouped[$key][] = $category;
         }
 
         // Construire la liste plate avec indentation
         $result = [];
-        if (isset($grouped[null])) {
-            foreach ($grouped[null] as $parent) {
+        if (isset($grouped['root'])) {
+            foreach ($grouped['root'] as $parent) {
                 $this->addCategoryWithChildren($result, $parent, $grouped, 0);
             }
         }
@@ -258,8 +279,13 @@ class CategoryRecipeRepository extends ServiceEntityRepository
      */
     private function addCategoryWithChildren(array &$result, CategoryRecipe $category, array $grouped, int $level): void
     {
+        $categoryId = $category->getId();
+        if ($categoryId === null) {
+            return;
+        }
+
         // Compter les recettes dans cette catégorie uniquement (sans les enfants)
-        $recipeCount = $this->getEntityManager()->createQueryBuilder()
+        $recipeCount = (int) $this->getEntityManager()->createQueryBuilder()
             ->select('COUNT(r.id)')
             ->from('App\Entity\Recipe', 'r')
             ->where('r.category = :category')
@@ -268,15 +294,15 @@ class CategoryRecipeRepository extends ServiceEntityRepository
             ->getSingleScalarResult();
 
         $result[] = [
-            'id' => $category->getId(),
-            'name' => $category->getName(),
+            'id' => $categoryId,
+            'name' => $category->getName() ?? '',
             'level' => $level,
             'recipeCount' => $recipeCount,
-            'isParent' => isset($grouped[$category->getId()]) && count($grouped[$category->getId()]) > 0
+            'isParent' => isset($grouped[$categoryId]) && count($grouped[$categoryId]) > 0
         ];
 
-        if (isset($grouped[$category->getId()])) {
-            foreach ($grouped[$category->getId()] as $child) {
+        if (isset($grouped[$categoryId])) {
+            foreach ($grouped[$categoryId] as $child) {
                 if ($child->isActive()) {
                     $this->addCategoryWithChildren($result, $child, $grouped, $level + 1);
                 }

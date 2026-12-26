@@ -305,10 +305,12 @@
                             </span>
                         {% endif %}
                         {% if is_granted('ROLE_ADMIN') and supplier.purchases|length == 0 %}
+                            {# ✅ AJOUT : data-token spécifique au fournisseur #}
                             <button type="button" 
                                     class="btn btn-sm btn-outline-danger flex-fill delete-supplier-btn"
                                     data-supplier-id="{{ supplier.id }}"
                                     data-supplier-name="{{ supplier.name }}"
+                                    data-token="{{ csrf_token('delete' ~ supplier.id) }}"
                                     title="Supprimer">
                                 <i class="fas fa-trash"></i>
                             </button>
@@ -445,7 +447,7 @@
                 <button type="button" class="btn btn-outline-secondary btn-sm px-3 w-100 w-sm-auto" data-bs-dismiss="modal">Annuler</button>
                 <form id="deleteSupplierForm" method="post" class="d-inline w-100 w-sm-auto">
                     <input type="hidden" name="_token" id="deleteSupplierCsrfToken">
-                    <button type="submit" class="btn btn-danger btn-sm px-3 w-100">Supprimer</button>
+                    <button type="submit" id="btnConfirmDeleteSupplier" class="btn btn-danger btn-sm px-3 w-100">Supprimer</button>
                 </form>
             </div>
         </div>
@@ -655,7 +657,7 @@ a[href^="mailto:"]:hover .fa-paper-plane {
     }
     .stat-item,
     .stat-item-full {
-        grid-column: span 1;  /* Toutes sur une ligne */
+        grid-column: span 1;
         padding: 0.75rem;
         min-height: 65px;
         gap: 0.6rem;
@@ -880,7 +882,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Suppression
+    // ✅ Suppression — utilise le token spécifique de chaque fournisseur
     {% if is_granted('ROLE_ADMIN') %}
     const deleteModalEl = document.getElementById('deleteSupplierModal');
     if (deleteModalEl) {
@@ -888,11 +890,14 @@ document.addEventListener('DOMContentLoaded', function() {
         const deleteForm = document.getElementById('deleteSupplierForm');
         const deleteToken = document.getElementById('deleteSupplierCsrfToken');
         const deleteMessage = document.getElementById('deleteSupplierMessage');
+        const deleteBtn = document.getElementById('btnConfirmDeleteSupplier');
 
         document.querySelectorAll('.delete-supplier-btn:not([disabled])').forEach(btn => {
             btn.addEventListener('click', function() {
                 const id = this.dataset.supplierId;
                 const name = this.dataset.supplierName;
+                const token = this.dataset.token;  // ✅ Token spécifique au fournisseur
+
                 deleteMessage.innerHTML = `
                     <div class="alert alert-warning mb-2 p-2 small">
                         <i class="fas fa-exclamation-triangle me-2"></i>Cette action est irréversible.
@@ -900,10 +905,30 @@ document.addEventListener('DOMContentLoaded', function() {
                     <p class="mb-0">Supprimer le fournisseur <strong>"${name}"</strong> ?</p>
                 `;
                 deleteForm.action = `/admin/supplier/${id}`;
-                deleteToken.value = '{{ csrf_token("delete") }}';
+                deleteToken.value = token;  // ✅ Utilise le token du bouton (delete + ID)
                 deleteModal.show();
             });
         });
+
+        // ✅ Protection anti-double-clic sur la confirmation de suppression
+        if (deleteForm && deleteBtn) {
+            let isDeleting = false;
+            deleteForm.addEventListener('submit', function(e) {
+                if (isDeleting) {
+                    e.preventDefault();
+                    return false;
+                }
+                isDeleting = true;
+                deleteBtn.disabled = true;
+                deleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Suppression...';
+
+                setTimeout(function() {
+                    isDeleting = false;
+                    deleteBtn.disabled = false;
+                    deleteBtn.innerHTML = 'Supprimer';
+                }, 10000);
+            });
+        }
     }
     {% endif %}
 });

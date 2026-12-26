@@ -24,7 +24,7 @@ class SupplierRepository extends ServiceEntityRepository
 
     public function countActive(HmaService $hmaService): int
     {
-        return $this->createQueryBuilder('s')
+        return (int) $this->createQueryBuilder('s')
             ->select('COUNT(s.id)')
             ->andWhere('s.hma_service = :service')
             ->setParameter('service', $hmaService)
@@ -38,7 +38,7 @@ class SupplierRepository extends ServiceEntityRepository
 
     public function countSubscriptionInactive(HmaService $hmaService): int
     {
-        return $this->createQueryBuilder('s')
+        return (int) $this->createQueryBuilder('s')
             ->select('COUNT(s.id)')
             ->andWhere('s.hma_service = :service')
             ->setParameter('service', $hmaService)
@@ -50,7 +50,7 @@ class SupplierRepository extends ServiceEntityRepository
 
     public function countSubscriptionActive(HmaService $hmaService): int
     {
-        return $this->createQueryBuilder('s')
+        return (int) $this->createQueryBuilder('s')
             ->select('COUNT(s.id)')
             ->andWhere('s.hma_service = :service')
             ->setParameter('service', $hmaService)
@@ -158,7 +158,123 @@ class SupplierRepository extends ServiceEntityRepository
             ->setParameter('hmaService', $hmaService)
             ->getQuery()
             ->getSingleScalarResult();
-        
+
         return $count > 0;
+    }
+
+    // ==================== ✅ MÉTHODES ANTI-DOUBLON ====================
+
+    /**
+     * Vérifie si un fournisseur avec le même nom existe déjà pour ce HmaService
+     * @param string $name Nom à vérifier
+     * @param HmaService $hmaService Service/entreprise
+     * @param int|null $excludeId ID à exclure (pour l'édition — exclure le fournisseur courant)
+     */
+    public function findOneByNameAndService(
+        string $name,
+        HmaService $hmaService,
+        ?int $excludeId = null
+    ): ?Supplier {
+        $qb = $this->createQueryBuilder('s')
+            ->where('s.hma_service = :service')
+            ->setParameter('service', $hmaService)
+            ->andWhere('LOWER(s.name) = :name')
+            ->setParameter('name', mb_strtolower(trim($name)));
+
+        if ($excludeId !== null) {
+            $qb->andWhere('s.id != :excludeId')
+               ->setParameter('excludeId', $excludeId);
+        }
+
+        return $qb->setMaxResults(1)
+                  ->getQuery()
+                  ->getOneOrNullResult();
+    }
+
+    /**
+     * Vérifie si un fournisseur avec le même email existe déjà pour ce HmaService
+     */
+    public function findOneByEmailAndService(
+        string $email,
+        HmaService $hmaService,
+        ?int $excludeId = null
+    ): ?Supplier {
+        $qb = $this->createQueryBuilder('s')
+            ->where('s.hma_service = :service')
+            ->setParameter('service', $hmaService)
+            ->andWhere('LOWER(s.email) = :email')
+            ->setParameter('email', mb_strtolower(trim($email)));
+
+        if ($excludeId !== null) {
+            $qb->andWhere('s.id != :excludeId')
+               ->setParameter('excludeId', $excludeId);
+        }
+
+        return $qb->setMaxResults(1)
+                  ->getQuery()
+                  ->getOneOrNullResult();
+    }
+
+    /**
+     * Vérifie si un fournisseur avec le même téléphone existe déjà pour ce HmaService
+     */
+    public function findOneByPhoneAndService(
+        string $phone,
+        HmaService $hmaService,
+        ?int $excludeId = null
+    ): ?Supplier {
+        $qb = $this->createQueryBuilder('s')
+            ->where('s.hma_service = :service')
+            ->setParameter('service', $hmaService)
+            ->andWhere('s.phone = :phone')
+            ->setParameter('phone', trim($phone));
+
+        if ($excludeId !== null) {
+            $qb->andWhere('s.id != :excludeId')
+               ->setParameter('excludeId', $excludeId);
+        }
+
+        return $qb->setMaxResults(1)
+                  ->getQuery()
+                  ->getOneOrNullResult();
+    }
+
+    /**
+     * Vérifie tous les doublons possibles (nom, email, téléphone)
+     * Retourne un tableau associatif ['field' => message]
+     * 
+     * @return array<string, string>
+     */
+    public function findDuplicates(
+        string $name,
+        ?string $email,
+        ?string $phone,
+        HmaService $hmaService,
+        ?int $excludeId = null
+    ): array {
+        $duplicates = [];
+
+        if (!empty($name)) {
+            $existing = $this->findOneByNameAndService($name, $hmaService, $excludeId);
+            if ($existing) {
+                $duplicates['name'] = "Un fournisseur avec le nom « {$existing->getName()} » existe déjà.";
+            }
+        }
+
+        if (!empty($email)) {
+            $existing = $this->findOneByEmailAndService($email, $hmaService, $excludeId);
+            if ($existing) {
+                $duplicates['email'] = "Un fournisseur avec l'email « {$existing->getEmail()} » existe déjà.";
+            }
+        }
+
+        if (!empty($phone)) {
+            $existing = $this->findOneByPhoneAndService($phone, $hmaService, $excludeId);
+            if ($existing) {
+                $duplicates['phone'] = "Un fournisseur avec le téléphone « {$existing->getPhone()} » existe déjà.";
+            }
+        }
+
+        return $duplicates;
     }
 }

@@ -100,9 +100,12 @@
                     </button>
                     <form action="{{ path('app_admin_supplier_delete', {'id': supplier.id}) }}" 
                           method="post" 
+                          id="deleteSupplierForm"
                           class="w-100 w-sm-auto">
                         <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ supplier.id) }}">
-                        <button type="submit" class="btn btn-danger w-100">
+                        <button type="submit" 
+                                id="btnConfirmDelete"
+                                class="btn btn-danger w-100">
                             <i class="fas fa-trash me-1"></i> Supprimer
                         </button>
                     </form>
@@ -284,4 +287,40 @@
         }
     }
 </style>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ✅ PROTECTION ANTI-DOUBLE-CLIC : FORMULAIRE DE SUPPRESSION
+    const deleteForm = document.getElementById('deleteSupplierForm');
+    const deleteBtn = document.getElementById('btnConfirmDelete');
+
+    if (deleteForm && deleteBtn) {
+        let isDeleting = false;
+
+        deleteForm.addEventListener('submit', function(e) {
+            if (isDeleting) {
+                e.preventDefault();
+                console.log('⏳ Suppression déjà en cours');
+                return false;
+            }
+
+            isDeleting = true;
+            deleteBtn.disabled = true;
+            deleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Suppression...';
+
+            console.log('✅ Suppression soumise - protection activée');
+
+            // Sécurité : réactiver après 10 secondes
+            setTimeout(function() {
+                isDeleting = false;
+                deleteBtn.disabled = false;
+                deleteBtn.innerHTML = '<i class="fas fa-trash me-1"></i> Supprimer';
+            }, 10000);
+        });
+    }
+});
+</script>
 {% endblock %}

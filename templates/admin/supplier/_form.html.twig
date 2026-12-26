@@ -1,5 +1,5 @@
 {# templates/admin/supplier/_form.html.twig #}
-{{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': true}}) }}
+{{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': true, 'id': 'supplierForm'}}) }}
 <div class="row g-3 g-md-4">
     <!-- Carte Informations fournisseur -->
     <div class="col-12">
@@ -144,7 +144,9 @@
                     {% endif %}
                     
                     {# Bouton Enregistrer (principal, toujours à droite sur desktop) #}
-                    <button type="submit" class="btn btn-primary btn-action btn-action-primary">
+                    <button type="submit" 
+                            id="btnSubmitSupplier"
+                            class="btn btn-primary btn-action btn-action-primary">
                         <i class="fas fa-save me-1 me-sm-2"></i> 
                         <span class="btn-text">{{ button_label|default('Enregistrer') }}</span>
                     </button>
@@ -154,3 +156,39 @@
     </div>
 </div>
 {{ form_end(form) }}
+
+{# ✅ PROTECTION ANTI-DOUBLE-CLIC #}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const supplierForm = document.getElementById('supplierForm');
+    const submitBtn = document.getElementById('btnSubmitSupplier');
+    
+    if (supplierForm && submitBtn) {
+        let isSubmitting = false;
+        
+        supplierForm.addEventListener('submit', function(e) {
+            if (isSubmitting) {
+                e.preventDefault();
+                console.log('⏳ Formulaire déjà en cours de soumission');
+                return false;
+            }
+            isSubmitting = true;
+            
+            // Désactiver tous les boutons submit
+            const submitButtons = supplierForm.querySelectorAll('button[type="submit"]');
+            submitButtons.forEach(function(btn) {
+                btn.disabled = true;
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1 me-sm-2"></i> <span class="btn-text">Enregistrement...</span>';
+                
+                // Sécurité : réactiver après 10s au cas où
+                setTimeout(function() {
+                    isSubmitting = false;
+                    btn.disabled = false;
+                    btn.innerHTML = originalHtml;
+                }, 10000);
+            });
+        });
+    }
+});
+</script>
